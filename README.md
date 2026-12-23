@@ -32,9 +32,11 @@ Open **? → Enhance → Try Enhance here**. You can practise without opening th
 
 ### Apply it to your image
 
-Close Help and tap **Enhance**. If it’s already on, tap the **sliders icon**. Choose the pair and strength that helped you in the example, then tap **Done** to hide the controls.
+1. Close Help and tap **Enhance**. This turns on the filter and opens its controls. Choose the colour pair and strength you preferred in the example.
+2. Tap **Done** to hide the controls. A tick beside **Enhance** shows that the filter is still on.
+3. Tap **Enhance** again whenever you want to adjust the settings. To see the original image, select **Turn off Enhance** inside the panel. Huepin keeps your preferred pair and strength for next time.
 
-Try switching Enhance on and off with a photo or frozen frame. If the original is clearer, leave Enhance off.
+Try this with a photo or frozen frame so you can compare the same scene. If the original is easier to read, leave the filter off.
 
 A wire labelled **Red** may look purple with Enhance on. The label and hex code still come from the original image. The filter changes how colours appear on screen and cannot restore colour vision.
 
@@ -48,4 +50,4 @@ Huepin is experimental. Lighting, reflections and camera settings can affect col
 
 ---
 
-Created by Nishant Kashyap with AI assistance. [Share feedback on GitHub](https://github.com/nishantkashyap23/Huepin/issues/new). Issues are public, so leave out personal information.
+**Huepin v1.4** · Created by Nishant Kashyap with AI assistance. Check the app footer for the version you’re using. [Share feedback on GitHub](https://github.com/nishantkashyap23/Huepin/issues/new). Issues are public, so leave out personal information.

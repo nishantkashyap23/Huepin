@@ -22,8 +22,8 @@ summary{cursor:pointer;color:white;font-weight:600;padding:10px 0}
 @media(max-width:760px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav.demo #camera{grid-column:span 2}nav button{padding:10px 4px;gap:6px;font-size:14px}}
 @media(max-width:350px){nav svg{display:none}}
 header .tools{gap:6px}
-#enhance,#adjust{padding:8px 11px;min-height:44px;font-size:14px}
-#enhance[aria-pressed=true],#adjust[aria-expanded=true]{background:#c0f875;color:#12190c}
+#enhance{padding:8px 11px;min-height:44px;font-size:14px}
+#enhance[aria-pressed=true]{background:#c0f875;color:#12190c}
 #enhance[aria-pressed=true]::before{content:'✓'}
 #controls{background:#1d2125;border:1px solid #363d43;padding:12px 14px;border-radius:16px;margin-bottom:12px;font-size:14px}
 #controls .row{justify-content:space-between;flex-wrap:wrap}
@@ -33,7 +33,7 @@ header .tools{gap:6px}
 #controls output{min-width:42px;text-align:right}
 #controls p{font-size:13px;text-align:left;margin:3px 0;color:#cbd2d8}
 #storageNote{color:#ffdb92;font-size:13px;margin:8px 0}
-@media(max-width:380px){header .logo{display:none}header b{font-size:22px}#enhance,#adjust{padding:7px}header .tools{gap:4px}}
+@media(max-width:380px){header .logo{display:none}header b{font-size:22px}#enhance{padding:7px}header .tools{gap:4px}}
 #guide{font-size:14px;line-height:1.45;color:#e3e7ec;margin:0 2px 10px}
 
 #samples{width:100%;border-spacing:6px 4px;table-layout:fixed;margin:6px 0 2px;font-size:14px}
@@ -65,8 +65,13 @@ header .tools{gap:6px}
 #practice .prompt{color:#c0f875;font-weight:600}
 #practice :focus-visible{outline:2px solid cyan;outline-offset:2px}
 @media(max-width:380px){#howTo{padding:14px}#practice{padding:9px}}
+#controls .actions{display:flex;gap:10px;align-items:stretch;margin-top:10px;flex-wrap:wrap}
+#controls .actions button{margin:0;flex:auto}
+#controls #doneView{background:#c0f875;color:#101414}
+footer{flex-wrap:wrap}
+#version{font-weight:650;white-space:nowrap}
 </style>
-<header><div class="row"><div class="logo"></div><b>Huepin</b></div><div class="row tools"><button id="enhance" aria-controls="controls" aria-pressed="false">Enhance</button><button id="adjust" hidden aria-label="Adjust enhancement" aria-controls="controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button><button id="help" aria-label="How to use Huepin">?</button></div></header>
+<header><div class="row"><div class="logo"></div><b>Huepin</b></div><div class="row tools"><button id="enhance" aria-expanded="false" aria-controls="controls" aria-pressed="false">Enhance</button><button id="help" aria-label="How to use Huepin">?</button></div></header>
 <aside id="warning"><span>Experimental · Created with AI. Use at your own risk. Never rely on Huepin for safety decisions.</span><button id="termsLink" aria-haspopup="dialog">Disclaimer</button></aside>
 <div id="guide">You don’t need to know what a colour “should” look like. Use <b style="font-size:inherit;letter-spacing:normal">Enhance</b> to tell colours apart and read the labels to identify them. Tap Enhance to compare samples and adjust strength.</div>
 <div id="controls" hidden role="group" aria-label="Enhancement preferences">
@@ -79,8 +84,8 @@ header .tools{gap:6px}
 <p>The headings name the original samples. The bottom row shows the effect of your settings.</p>
 <div class="row"><label for="pair">Pair</label><select id="pair"><option value="rg">Red / green</option><option value="by">Blue / yellow</option></select><button id="clearView">Reset</button></div>
 <div class="row"><label for="strength">Strength</label><input type="range" min="5" max="100" step="5" value="60" id="strength"><output id="level" for="strength">60%</output></div>
-<p>Move Strength until the difference is clear. Changing the pair or strength turns Enhance on. If the original is clearer, tap Enhance to turn it off. Check again with your own photo or camera.</p>
-<div class="row finish"><div><p id="viewState" role="status"></p><p id="saveInfo">Saved in this browser. Reset clears your settings.</p></div><button id="doneView">Done</button></div>
+<p>Adjust Strength, then tap Done to keep the filter on. Tap Enhance again to reopen these controls.</p>
+<div><p id="viewState" role="status"></p><p id="saveInfo">Saved in this browser. Reset clears your settings.</p></div><div class="actions"><button id="offView">Turn off Enhance</button><button id="doneView">Done</button></div>
 </div>
 <div role="status" id="storageNote" hidden></div>
 <main><canvas aria-label="Colour viewer. Tap to sample. On a computer, use the keyboard arrow keys to move the sample point." tabindex="0"></canvas><div id="tags"></div><div id="badge">Demo</div><button id="zoom" aria-label="Change magnification">1×</button></main>
@@ -88,7 +93,7 @@ header .tools{gap:6px}
 <section><div class="row"><div id="chip"></div><div><strong id="colour" aria-live="polite" aria-atomic="true"></strong><small id="hex"></small></div><button id="auto" aria-pressed="true">Auto tags</button></section>
 <nav class="demo" aria-label="Viewer controls"><button id="camera">Start camera</button><button id="photo">Open photo</button><button id="pin"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>Pin centre</button><button id="freeze" hidden>Freeze</button></nav>
 <input type="file" id="file" accept="image/*" hidden><div role="alert" id="notice"></div>
-<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span></footer>
+<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span><span id="version">Huepin v1.4</span></footer>
 <div class="credit"><span>Huepin · Created by Nishant Kashyap</span><a id="feedback" href="mailto:?subject=Huepin%20feedback">Send feedback</a></div>
 <details><summary>Accessibility and colour accuracy</summary>
 Use Enhance to tell colours apart and labels to identify them. You don’t need to match a colour to a mental picture. A label such as Red is an estimate from the original image, even if the filter makes the object look different. Tap a spot to identify its colour. On a computer, click the image or use Tab to focus it, then use the keyboard arrow keys to move the sample one pixel at a time. Turn off Auto tags to read one point at a time. Freeze the camera and zoom in for small details. Lighting, reflections and nearby colours can change the result. Always verify electrical connections independently of wire colour.
@@ -123,9 +128,9 @@ Use Enhance to tell colours apart and labels to identify them. You don’t need 
 <p>The headings name the original colours. A red patch may look purple with Enhance on. Its label and hex code still refer to the original.</p>
 <p><b>Use it on your camera or photo</b></p>
 <ol>
-<li>Close Help and tap <b>Enhance</b>. If it’s already on, tap the sliders icon.</li>
-<li>Choose the pair and strength that helped you here. Check the result on your image. If the original is clearer, tap <b>Enhance</b> to turn it off.</li>
-<li>Tap <b>Done</b> to hide the controls. Your browser remembers your choices. <b>Reset</b> clears them.</li>
+<li>Close Help and tap <b>Enhance</b> to open the controls and turn on the filter.</li>
+<li>Choose a pair and strength. Tap <b>Done</b> to keep the filter on and hide the controls. A tick beside Enhance means it’s on.</li>
+<li>Tap <b>Enhance</b> again to reopen the controls. Select <b>Turn off Enhance</b> to restore the original view and keep your settings. <b>Reset</b> clears them.</li>
 </ol>
 <button>Got it</button></dialog>
 <dialog id="terms" aria-labelledby="termsTitle">
@@ -208,7 +213,6 @@ function comparePatches(){
  $('#viewState').textContent=view.enabled?'Enhanced view on':'Original view on'
 }
 function showView(){
- $('#adjust').hidden=!view.enabled
  if(!view.enabled)setPanel(false)
  comparePatches()
  $('#enhance').setAttribute('aria-pressed',String(view.enabled))
@@ -232,15 +236,21 @@ function saveView(clear=false){
 function setPanel(open){
  const visible=open && view.enabled
  $('#controls').hidden=!visible
- $('#adjust').setAttribute('aria-expanded',String(visible))
+ $('#enhance').setAttribute('aria-expanded',String(visible))
 }
 $('#enhance').onclick=()=>{
- view.enabled=!view.enabled
- saveView()
- setPanel(view.enabled)
+ if(!view.enabled){
+  view.enabled=true
+  saveView()
+ }
+ setPanel($('#controls').hidden)
 }
-$('#adjust').onclick=()=>setPanel($('#controls').hidden)
-$('#doneView').onclick=()=>{setPanel(false);$('#adjust').focus()}
+$('#offView').onclick=()=>{
+ view.enabled=false
+ saveView()
+ $('#enhance').focus()
+}
+$('#doneView').onclick=()=>{setPanel(false);$('#enhance').focus()}
 $('#pair').onchange=e=>{view.pair=e.target.value;view.enabled=true;saveView()}
 $('#strength').oninput=e=>{view.strength=Number(e.target.value);view.enabled=true;saveView()}
 $('#clearView').onclick=()=>{view={...defaults};saveView(true);$('#enhance').focus()}
