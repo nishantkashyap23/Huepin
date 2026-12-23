@@ -21,9 +21,68 @@ summary{cursor:pointer;color:white;font-weight:600;padding:10px 0}
 [hidden]{display:none!important}
 @media(max-width:760px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav.demo #camera{grid-column:span 2}nav button{padding:10px 4px;gap:6px;font-size:14px}}
 @media(max-width:350px){nav svg{display:none}}
+header .tools{gap:6px}
+#enhance,#adjust{padding:8px 11px;min-height:44px;font-size:14px}
+#enhance[aria-pressed=true],#adjust[aria-expanded=true]{background:#c0f875;color:#12190c}
+#enhance[aria-pressed=true]::before{content:'✓'}
+#controls{background:#1d2125;border:1px solid #363d43;padding:12px 14px;border-radius:16px;margin-bottom:12px;font-size:14px}
+#controls .row{justify-content:space-between;flex-wrap:wrap}
+#controls button,#pair{font:600 14px system-ui;padding:8px 10px;min-height:44px}
+#pair{color:white;background:#292e34;border:1px solid #67717b;border-radius:10px;flex:1}
+#controls input{flex:1;min-width:65px;accent-color:#c0f875;height:34px}
+#controls output{min-width:42px;text-align:right}
+#controls p{font-size:13px;text-align:left;margin:3px 0;color:#cbd2d8}
+#storageNote{color:#ffdb92;font-size:13px;margin:8px 0}
+@media(max-width:380px){header .logo{display:none}header b{font-size:22px}#enhance,#adjust{padding:7px}header .tools{gap:4px}}
+#guide{font-size:14px;line-height:1.45;color:#e3e7ec;margin:0 2px 10px}
+
+#samples{width:100%;border-spacing:6px 4px;table-layout:fixed;margin:6px 0 2px;font-size:14px}
+#samples th{font-weight:600}
+#samples th:first-child{text-align:left;width:82px}
+#samples td{height:38px;border-radius:7px;border:1px solid #ffffff35}
+#controls #question{font-size:16px;font-weight:650;color:white}
+#controls #viewState{color:#c0f875;font-size:14px;font-weight:600}
+#controls #doneView{padding:8px 14px;margin:4px 0 0}
+#controls .finish{flex-wrap:nowrap}
+#controls .finish p{flex:1}
+#howTo{max-height:85dvh;overflow-y:auto;padding:20px}
+#howTo h3{font-size:16px;color:#c0f875;margin:18px 0 5px}
+#howTo p,#howTo li{color:#e3e7ec;font-size:15px;line-height:1.5;text-align:left;margin:6px 0}
+#howTo b{font-size:inherit;letter-spacing:normal;color:white}
+#howTo ul,#howTo ol{padding-left:21px;margin:6px 0}
+#howTo li+li{margin-top:9px}
+#howTo button{width:100%}
+#practice{margin:14px 0;padding:13px;background:#131619;border:1px solid #51585d;border-radius:16px}
+#practice figcaption{font-weight:700;font-size:16px}
+#practice table{border-spacing:4px 6px;width:100%;table-layout:fixed;font-size:14px}
+#practice th:first-child{text-align:left;width:74px}
+#practice td{height:41px;border:1px solid #ffffff42;border-radius:7px}
+#practice .exampleRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px;font-size:14px}
+#practice select{flex:1;background:#272b30;color:white;padding:8px;border:1px solid #757c82;border-radius:9px;font:inherit;min-height:42px}
+#practice input{margin:0;flex:1;min-width:64px;accent-color:#c0f875;height:36px}
+#practice output{width:40px;text-align:right;font-variant-numeric:tabular-nums}
+#practice .practiceNote{color:#c3cad0;font-size:13px}
+#practice .prompt{color:#c0f875;font-weight:600}
+#practice :focus-visible{outline:2px solid cyan;outline-offset:2px}
+@media(max-width:380px){#howTo{padding:14px}#practice{padding:9px}}
 </style>
-<header><div class="row"><div class="logo"></div><b>Huepin</b></div><button id="help" aria-label="How to use Huepin">?</button></header>
+<header><div class="row"><div class="logo"></div><b>Huepin</b></div><div class="row tools"><button id="enhance" aria-controls="controls" aria-pressed="false">Enhance</button><button id="adjust" hidden aria-label="Adjust enhancement" aria-controls="controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button><button id="help" aria-label="How to use Huepin">?</button></div></header>
 <aside id="warning"><span>Experimental · Created with AI. Use at your own risk. Never rely on Huepin for safety decisions.</span><button id="termsLink" aria-haspopup="dialog">Disclaimer</button></aside>
+<div id="guide">You don’t need to know what a colour “should” look like. Use <b style="font-size:inherit;letter-spacing:normal">Enhance</b> to tell colours apart and read the labels to identify them. Tap Enhance to compare samples and adjust strength.</div>
+<div id="controls" hidden role="group" aria-label="Enhancement preferences">
+<p id="question">In which row are the two patches easier to tell apart?</p>
+<p>Compare left with right in each row. No need to name either colour. Try both pairs if you’re unsure.</p>
+<table id="samples" aria-label="Preview of the same two colours before and after enhancement">
+<thead><tr><th scope="col">View</th><th scope="col" id="nameA">Red</th><th scope="col" id="nameB">Green</th></tr></thead>
+<tbody><tr><th scope="row">Original</th><td id="origA"></td><td id="origB"></td></tr>
+<tr><th scope="row">Enhanced</th><td id="newA"></td><td id="newB"></td></tr></tbody></table>
+<p>The headings name the original samples. The bottom row shows the effect of your settings.</p>
+<div class="row"><label for="pair">Pair</label><select id="pair"><option value="rg">Red / green</option><option value="by">Blue / yellow</option></select><button id="clearView">Reset</button></div>
+<div class="row"><label for="strength">Strength</label><input type="range" min="5" max="100" step="5" value="60" id="strength"><output id="level" for="strength">60%</output></div>
+<p>Move Strength until the difference is clear. Changing the pair or strength turns Enhance on. If the original is clearer, tap Enhance to turn it off. Check again with your own photo or camera.</p>
+<div class="row finish"><div><p id="viewState" role="status"></p><p id="saveInfo">Saved in this browser. Reset clears your settings.</p></div><button id="doneView">Done</button></div>
+</div>
+<div role="status" id="storageNote" hidden></div>
 <main><canvas aria-label="Colour viewer. Tap to sample. On a computer, use the keyboard arrow keys to move the sample point." tabindex="0"></canvas><div id="tags"></div><div id="badge">Demo</div><button id="zoom" aria-label="Change magnification">1×</button></main>
 <p id="hint">Tap anywhere to pin a colour or zoom in for finer detail.</p>
 <section><div class="row"><div id="chip"></div><div><strong id="colour" aria-live="polite" aria-atomic="true"></strong><small id="hex"></small></div><button id="auto" aria-pressed="true">Auto tags</button></section>
@@ -32,9 +91,43 @@ summary{cursor:pointer;color:white;font-weight:600;padding:10px 0}
 <footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span></footer>
 <div class="credit"><span>Huepin · Created by Nishant Kashyap</span><a id="feedback" href="mailto:?subject=Huepin%20feedback">Send feedback</a></div>
 <details><summary>Accessibility and colour accuracy</summary>
-Huepin helps people with colour vision differences identify colours using text labels. Tap a spot to identify its colour. On a computer, click the image or use Tab to focus it, then use the keyboard arrow keys to move the sample one pixel at a time. Turn off Auto tags to read one point at a time. Freeze the camera and zoom in for small details. Lighting, reflections and nearby colours can change the result. Always verify electrical connections independently of wire colour.
+Use Enhance to tell colours apart and labels to identify them. You don’t need to match a colour to a mental picture. A label such as Red is an estimate from the original image, even if the filter makes the object look different. Tap a spot to identify its colour. On a computer, click the image or use Tab to focus it, then use the keyboard arrow keys to move the sample one pixel at a time. Turn off Auto tags to read one point at a time. Freeze the camera and zoom in for small details. Lighting, reflections and nearby colours can change the result. Always verify electrical connections independently of wire colour.
 </details>
-<dialog><h2>Using Huepin</h2>Start the camera or open a photo. Auto tags mark distinct colour samples. Tap to isolate one point and see its hex value. Select Pin centre to sample the middle of the view. With the camera running, the colour updates as you move. Freeze pauses the image. Select Auto tags to see multiple colours again.<br><br>For thin wires, use even light, freeze the image and tap the middle of the insulation. Zoom centres on the selected point where possible. Live pins stay in place on screen as the camera moves.<br><br>Light and reflections affect readings. Verify connections independently of wire colour.<button>Got it</button></dialog>
+<dialog id="howTo" aria-labelledby="howTitle">
+<h2 id="howTitle" tabindex="-1" autofocus>Using Huepin</h2>
+<h3>1. Get started</h3>
+<p>Try the demo, tap <b>Start camera</b> for a live view or select <b>Open photo</b> to use a picture. Huepin processes images on your device without saving them.</p>
+<h3>2. Identify a colour</h3>
+<ul>
+<li>Tap a spot to see its estimated colour name and hex code. On a computer, use the arrow keys to fine-tune the selection.</li>
+<li><b>Pin centre</b> keeps the sample in the middle of the screen. Move the camera to check another object.</li>
+<li><b>Auto tags</b> shows several colour labels at once.</li>
+</ul>
+<h3>3. Check small details</h3>
+<p>Tap <b>Freeze</b> to pause the camera. Tap the detail, then use <b>1×</b> to cycle through zoom levels. Tap <b>Resume</b> to go live again.</p>
+<p>For thin wires, use even light and tap the middle of the insulation. Reflections can affect readings. Never rely on colour alone to verify a connection.</p>
+<h3>4. Enhance (optional)</h3>
+<p>You don’t need to know what a colour “should” look like. Use the filter to tell colours apart and the labels to identify them.</p>
+<figure id="practice" aria-labelledby="practiceTitle">
+<figcaption id="practiceTitle">Try Enhance here</figcaption>
+<p class="practiceNote">This example won’t change your saved settings.</p>
+<div class="exampleRow"><label for="practicePair">Pair</label><select id="practicePair"><option value="rg">Red / green</option><option value="by">Blue / yellow</option></select></div>
+<table aria-label="Compare left and right within each row">
+<thead><tr><th scope="col">View</th><th id="exA" scope="col">Red</th><th id="exB" scope="col">Green</th></tr></thead>
+<tbody><tr><th scope="row">Original</th><td id="beforeA"></td><td id="beforeB"></td></tr>
+<tr><th scope="row">Enhanced</th><td id="afterA"></td><td id="afterB"></td></tr></tbody></table>
+<div class="exampleRow"><label for="practiceStrength">Strength</label><input id="practiceStrength" type="range" min="5" max="100" value="60" step="5"><output id="practiceLevel" for="practiceStrength">60%</output></div>
+<p>Move the slider. Only the bottom row changes. Compare left with right in each row.</p>
+<p class="prompt">Which row makes the two patches easier to tell apart?</p>
+</figure>
+<p>The headings name the original colours. A red patch may look purple with Enhance on. Its label and hex code still refer to the original.</p>
+<p><b>Use it on your camera or photo</b></p>
+<ol>
+<li>Close Help and tap <b>Enhance</b>. If it’s already on, tap the sliders icon.</li>
+<li>Choose the pair and strength that helped you here. Check the result on your image. If the original is clearer, tap <b>Enhance</b> to turn it off.</li>
+<li>Tap <b>Done</b> to hide the controls. Your browser remembers your choices. <b>Reset</b> clears them.</li>
+</ol>
+<button>Got it</button></dialog>
 <dialog id="terms" aria-labelledby="termsTitle">
 <h2 id="termsTitle" tabindex="-1">Disclaimer and terms of use</h2>
 <p>Huepin is an experimental colour identification tool created by Nishant Kashyap with the assistance of artificial intelligence (AI). These terms apply to use of Huepin worldwide, subject to applicable law.</p>
@@ -75,6 +168,102 @@ auto.insertAdjacentHTML('afterbegin',icon('M3 3h9l10 10-9 9L3 12z M8 8h.1'))
 $('#help').onclick=()=>$('dialog').showModal();$('dialog button').onclick=()=>$('dialog').close()
 video.muted=true;video.playsInline=true
 let source=demo,stream=null,held=false,z=1,point=[.5,.5],focus=[.5,.5],multi=true,last=0,gen=0
+// Store display choices only. Never persist a frame, sampled colour or camera permission.
+const viewKey='huepin.display.v1', defaults={enabled:false,pair:'rg',strength:60}
+let view={...defaults},storageFailed=false
+try{
+ const saved=JSON.parse(localStorage.getItem(viewKey))
+ if(saved && typeof saved.enabled==='boolean' && ['rg','by'].includes(saved.pair)
+    && Number.isInteger(saved.strength) && saved.strength>=5 && saved.strength<=100 && saved.strength%5===0)
+  view={enabled:saved.enabled,pair:saved.pair,strength:saved.strength}
+}catch{storageFailed=true}
+const originalHint=$('#hint').textContent
+function practicePreview(){
+ const pair=$('#practicePair').value
+ const strength=Number($('#practiceStrength').value)
+ $('#practiceLevel').textContent=strength+'%'
+ paintComparison(pair,strength,'#ex','#before','#after')
+}
+$('#practicePair').value='rg'
+$('#practiceStrength').value=60
+$('#practicePair').onchange=practicePreview
+$('#practiceStrength').oninput=practicePreview
+practicePreview()
+function paintComparison(pair,strength,names,before,after){
+ const rg=pair==='rg'
+ const pixels=new Uint8ClampedArray(rg?[185,65,50,255,58,127,52,255]:[62,99,190,255,186,166,51,255])
+ const paint=(prefix)=>{
+  for(const [key,i] of [['A',0],['B',4]]){
+   $(prefix+key).style.backgroundColor='rgb('+pixels.slice(i,i+3).join(',')+')'
+  }
+ }
+ $(names+'A').textContent=rg?'Red':'Blue'
+ $(names+'B').textContent=rg?'Green':'Yellow'
+ paint(before)
+ remap(pixels,pair,strength)
+ paint(after)
+}
+function comparePatches(){
+ paintComparison(view.pair,view.strength,'#name','#orig','#new')
+ $('#viewState').textContent=view.enabled?'Enhanced view on':'Original view on'
+}
+function showView(){
+ $('#adjust').hidden=!view.enabled
+ if(!view.enabled)setPanel(false)
+ comparePatches()
+ $('#enhance').setAttribute('aria-pressed',String(view.enabled))
+ $('#pair').value=view.pair
+ $('#strength').value=view.strength
+ $('#level').textContent=view.strength+'%'
+ $('#hint').textContent=view.enabled ? (view.pair==='rg'?'Red / green':'Blue / yellow')+' · '+view.strength+'% · Labels estimate the original colours.' : originalHint
+ $('#storageNote').hidden=!storageFailed
+ $('#saveInfo').hidden=storageFailed
+ $('#storageNote').textContent=storageFailed?'Browser storage unavailable. Changes may last only until you close or reload this page.':''
+}
+function saveView(clear=false){
+ try{
+  if(clear)localStorage.removeItem(viewKey)
+  else localStorage.setItem(viewKey,JSON.stringify(view))
+  storageFailed=false
+ }catch{storageFailed=true}
+ showView()
+ draw()
+}
+function setPanel(open){
+ const visible=open && view.enabled
+ $('#controls').hidden=!visible
+ $('#adjust').setAttribute('aria-expanded',String(visible))
+}
+$('#enhance').onclick=()=>{
+ view.enabled=!view.enabled
+ saveView()
+ setPanel(view.enabled)
+}
+$('#adjust').onclick=()=>setPanel($('#controls').hidden)
+$('#doneView').onclick=()=>{setPanel(false);$('#adjust').focus()}
+$('#pair').onchange=e=>{view.pair=e.target.value;view.enabled=true;saveView()}
+$('#strength').oninput=e=>{view.strength=Number(e.target.value);view.enabled=true;saveView()}
+$('#clearView').onclick=()=>{view={...defaults};saveView(true);$('#enhance').focus()}
+showView()
+
+// Experimental opponent-colour remapping. Project contrast onto a second axis.
+// Analyse the original pixels first. Each draw starts fresh from the untouched source.
+function remap(data,pair,strength){
+ const k=strength/100
+ if(pair==='rg'){
+  for(let i=0;i<data.length;i+=4){
+   const shift=(data[i]-data[i+1])*k
+   data[i+2]+=shift*.92
+   data[i+1]+=shift*.23
+  }
+ }else{
+  for(let i=0;i<data.length;i+=4){
+   const shift=(data[i+2]-(data[i]+data[i+1])*.5)*k
+   data[i]+=shift*.9
+   data[i+1]-=shift*.28
+  }
+ }
+}
 function drawDemo(){
 let w=demo.width=c.width,h=demo.height=c.height,g=demo.getContext('2d'),grad=g.createLinearGradient(0,0,w,h)
 grad.addColorStop(0,'#393f46');grad.addColorStop(1,'#171a1d');g.fillStyle=grad;g.fillRect(0,0,w,h)
@@ -103,10 +292,10 @@ return {x,y,n:nameOf(rgb),hex:'#'+rgb.map(n=>n.toString(16).padStart(2,'0')).joi
 function tag(t){
 let {x,y,n,hex}=t,X=Math.max(62,Math.min(c.width-62,x)),Y=y<62?y+58:y-20
 return '<div class="tag" style="--line:'+(y>=62&&X===x?"block":"none")+';left:'+X+'px;top:'+Y+'px"><i style="background:'+hex+'"></i>'+n+'</div><div class="dot" style="left:'+x+'px;top:'+y+'px"></div>'}
-function analyse(){
+function analyse(frame){
 let w=c.width,h=c.height,t=sample(point[0]*w,point[1]*h),list=[t]
 if(multi){
-let data=ctx.getImageData(0,0,w,h).data,candidates=[]
+let data=frame.data,candidates=[]
 for(let y=68;y<h-20;y+=6)for(let x=62;x<w-60;x+=6){
 let j=4*(x+y*w),r=data[j],g=data[j+1],b=data[j+2],sat=Math.max(r,g,b)-Math.min(r,g,b)
 if(sat<32)continue
@@ -126,7 +315,14 @@ function draw(){
 let w=c.width,h=c.height,W=source.videoWidth||source.width,H=source.videoHeight||source.height;if(!W||!H)return
 let scale=(source===demo?1:stream?Math.max(w/W,h/H):Math.min(w/W,h/H))*z
 let pos=(size,len,f)=>len<=size?(size-len)/2:Math.max(size-len,Math.min(0,size/2-f*len))
-ctx.fillStyle='#22262a';ctx.fillRect(0,0,w,h);ctx.drawImage(source,pos(w,W*scale,focus[0]),pos(h,H*scale,focus[1]),W*scale,H*scale);analyse()}
+ctx.fillStyle='#22262a';ctx.fillRect(0,0,w,h);ctx.drawImage(source,pos(w,W*scale,focus[0]),pos(h,H*scale,focus[1]),W*scale,H*scale)
+const frame=(multi||view.enabled)?ctx.getImageData(0,0,w,h):null
+analyse(frame)
+if(view.enabled){
+ remap(frame.data,view.pair,view.strength)
+ ctx.putImageData(frame,0,0)
+}
+}
 function ui(){
 badge.textContent=held?'Frozen':source===video?'Live':source===demo?'Demo':'Photo';badge.className=source===video&&!held?'live':''
 camera.innerHTML=cam+(stream?'Stop camera':'Start camera')
