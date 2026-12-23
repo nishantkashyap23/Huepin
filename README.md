@@ -8,6 +8,15 @@ Huepin is a free, browser-based tool that helps people with colour vision differ
 
 Try the demo by tapping one of the wires. To use your own image, select **Start camera** or **Open photo**. Review the terms and allow camera access if prompted.
 
+### Save Huepin on your phone
+
+- **Android** — Open Huepin in Chrome and choose **⋮ → Add to Home screen**.
+- **iPhone** — In Safari, choose **Share → Add to Home Screen**, enable **Open as Web App** and tap **Add**.
+
+Open the shortcut once while online. When **Ready offline** appears, the browser has saved the app. You can then reopen Huepin and identify colours without internet access. Camera permission is still required for live use. Clearing site data or browser storage eviction can remove the offline copy. GitHub feedback requires internet access.
+
+The offline menu also offers an HTML download. Some phones restrict local HTML files or camera access, so the home screen shortcut is preferable.
+
 ## 2. Identify a colour
 
 Read the **colour family** first, then the **shade**. For example, **Red — Burgundy** means Huepin estimates a dark red. The hex code describes the sampled pixels before enhancement.
@@ -60,4 +69,9 @@ Huepin is experimental. Lighting, reflections and camera settings can affect col
 
 ---
 
-**Huepin v1.6** · Created by Nishant Kashyap with AI assistance. Check the app footer for the version you’re using. [Share feedback on GitHub](https://github.com/nishantkashyap23/Huepin/issues/new). Issues are public, so leave out personal information.
+**Huepin v1.7** · Created by Nishant Kashyap with AI assistance. Check the app footer for the version you’re using. [Share feedback on GitHub](https://github.com/nishantkashyap23/Huepin/issues/new). Issues are public, so leave out personal information.
+
+
+## Hosting
+
+Publish `index.html` and `sw.js` together in the same folder over HTTPS. The service worker saves only the app page and checks for updates on online visits.

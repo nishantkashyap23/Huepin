@@ -77,6 +77,10 @@ footer{flex-wrap:wrap}
 #colour{font-size:clamp(16px,3vw,21px);line-height:1.18}
 #shadeNote{margin:-5px 0 15px;text-align:left;font-size:14px;color:#ffdc98}
 @media(max-width:440px){#auto{padding:8px;font-size:13px;gap:4px}#auto svg{display:none}section .row{gap:8px}#chip{width:32px;height:38px}.tag{font-size:13px}.tag .tone{font-size:11px}}
+#offline{padding:0;margin:0 0 12px;font-size:14px;line-height:1.45}
+#offline summary{padding:7px 0;color:#c0f875;font-weight:600}
+#offline p{text-align:left;margin:6px 0;color:#dae0e6}
+#offline a{color:#c0f875}
 </style>
 <header><div class="row"><div class="logo"></div><b>Huepin</b></div><div class="row tools"><button id="enhance" aria-expanded="false" aria-controls="controls" aria-pressed="false">Enhance</button><button id="help" aria-label="How to use Huepin">?</button></div></header>
 <aside id="warning"><span>Experimental · Created with AI. Use at your own risk. Never rely on Huepin for safety decisions.</span><button id="termsLink" aria-haspopup="dialog">Disclaimer</button></aside>
@@ -95,13 +99,20 @@ footer{flex-wrap:wrap}
 <div><p id="viewState" role="status"></p><p id="saveInfo">Saved in this browser. Reset clears your settings.</p></div><div class="actions"><button id="offView">Turn off Enhance</button><button id="doneView">Done</button></div>
 </div>
 <div role="status" id="storageNote" hidden></div>
+<details id="offline">
+<summary><span id="offlineStatus">Save Huepin on your phone for offline use</span></summary>
+<p><b style="font:inherit;font-weight:700">Android</b> · Open in Chrome, tap ⋮ and choose Add to Home screen.</p>
+<p><b style="font:inherit;font-weight:700">iPhone</b> · In Safari, tap Share → Add to Home Screen → Open as Web App → Add.</p>
+<p>Open the shortcut once while online and wait for “Ready offline”. Clearing site data may remove the saved copy. Feedback needs internet access.</p>
+<p><a href="./index.html" download="Huepin.html">Download the HTML file</a> for browsers that can open local files. Camera access may be limited in a downloaded file.</p>
+</details>
 <main><canvas aria-label="Colour viewer. Tap to sample. On a computer, use the keyboard arrow keys to move the sample point." tabindex="0"></canvas><div id="tags"></div><div id="badge">Demo</div><button id="zoom" aria-label="Change magnification">1×</button></main>
 <p id="hint">Tap anywhere to pin a colour or zoom in for finer detail.</p>
 <section><div class="row"><div id="chip"></div><div><strong id="colour" aria-live="polite" aria-atomic="true"></strong><small id="hex"></small></div><button id="auto" aria-pressed="true">Auto tags</button></section>
 <p id="shadeNote" hidden></p>
 <nav class="demo" aria-label="Viewer controls"><button id="camera">Start camera</button><button id="photo">Open photo</button><button id="pin"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>Pin centre</button><button id="freeze" hidden>Freeze</button></nav>
 <input type="file" id="file" accept="image/*" hidden><div role="alert" id="notice"></div>
-<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span><span id="version">Huepin v1.6</span></footer>
+<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span><span id="version">Huepin v1.7</span></footer>
 <div class="credit"><span>Huepin · Created by Nishant Kashyap</span><a id="feedback" href="mailto:?subject=Huepin%20feedback">Send feedback</a></div>
 <details><summary>Accessibility and colour accuracy</summary>
 Use Enhance to tell colours apart and labels to identify them. You don’t need to match a colour to a mental picture. A label such as Red is an estimate from the original image, even if the filter makes the object look different. Tap a spot to identify its colour. On a computer, click the image or use Tab to focus it, then use the keyboard arrow keys to move the sample one pixel at a time. Turn off Auto tags to read one point at a time. Freeze the camera and zoom in for small details. Lighting, reflections and nearby colours can change the result. Always verify electrical connections independently of wire colour.
@@ -585,4 +596,26 @@ for(const control of [camera,$('#photo')]){
  review(control)
  },true)
 }
+// Register only on a hosted page. Keep the colour finder usable if storage is blocked.
+async function setupOffline(){
+ const status=$('#offlineStatus')
+ if(location.protocol==='file:'){
+  status.textContent='Local copy · Camera access depends on your browser'
+  $('#offline a').parentElement.hidden=true
+  return
+ }
+ try{
+  if(!('serviceWorker' in navigator))throw Error('Unsupported')
+  const root=new URL('./',location.href).href
+  await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+  const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,fail)=>setTimeout(()=>fail(Error('Timeout')),15000))])
+  if(reg.scope!==root)throw Error('Wrong scope')
+  const cache=await caches.open('huepin-shell-v1.7:'+root)
+  if(!await cache.match(new URL('index.html',root).href))throw Error('App not cached')
+  status.textContent='Ready offline · Add Huepin to your home screen'
+ }catch{
+  status.textContent='Offline setup unavailable · Download options'
+ }
+}
+if(typeof location!=='undefined')setupOffline()
 </script></html>
