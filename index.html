@@ -70,6 +70,13 @@ header .tools{gap:6px}
 #controls #doneView{background:#c0f875;color:#101414}
 footer{flex-wrap:wrap}
 #version{font-weight:650;white-space:nowrap}
+.tag{border-radius:12px;gap:6px;line-height:1.15;white-space:nowrap;padding:6px 9px}
+.tag .tone{display:block;font-size:12px;font-weight:500;margin-top:2px}
+.tag i{flex:none}
+#chip,#auto{flex-shrink:0}
+#colour{font-size:clamp(16px,3vw,21px);line-height:1.18}
+#shadeNote{margin:-5px 0 15px;text-align:left;font-size:14px;color:#ffdc98}
+@media(max-width:440px){#auto{padding:8px;font-size:13px;gap:4px}#auto svg{display:none}section .row{gap:8px}#chip{width:32px;height:38px}.tag{font-size:13px}.tag .tone{font-size:11px}}
 </style>
 <header><div class="row"><div class="logo"></div><b>Huepin</b></div><div class="row tools"><button id="enhance" aria-expanded="false" aria-controls="controls" aria-pressed="false">Enhance</button><button id="help" aria-label="How to use Huepin">?</button></div></header>
 <aside id="warning"><span>Experimental · Created with AI. Use at your own risk. Never rely on Huepin for safety decisions.</span><button id="termsLink" aria-haspopup="dialog">Disclaimer</button></aside>
@@ -91,9 +98,10 @@ footer{flex-wrap:wrap}
 <main><canvas aria-label="Colour viewer. Tap to sample. On a computer, use the keyboard arrow keys to move the sample point." tabindex="0"></canvas><div id="tags"></div><div id="badge">Demo</div><button id="zoom" aria-label="Change magnification">1×</button></main>
 <p id="hint">Tap anywhere to pin a colour or zoom in for finer detail.</p>
 <section><div class="row"><div id="chip"></div><div><strong id="colour" aria-live="polite" aria-atomic="true"></strong><small id="hex"></small></div><button id="auto" aria-pressed="true">Auto tags</button></section>
+<p id="shadeNote" hidden></p>
 <nav class="demo" aria-label="Viewer controls"><button id="camera">Start camera</button><button id="photo">Open photo</button><button id="pin"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>Pin centre</button><button id="freeze" hidden>Freeze</button></nav>
 <input type="file" id="file" accept="image/*" hidden><div role="alert" id="notice"></div>
-<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span><span id="version">Huepin v1.4</span></footer>
+<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span><span id="version">Huepin v1.5</span></footer>
 <div class="credit"><span>Huepin · Created by Nishant Kashyap</span><a id="feedback" href="mailto:?subject=Huepin%20feedback">Send feedback</a></div>
 <details><summary>Accessibility and colour accuracy</summary>
 Use Enhance to tell colours apart and labels to identify them. You don’t need to match a colour to a mental picture. A label such as Red is an estimate from the original image, even if the filter makes the object look different. Tap a spot to identify its colour. On a computer, click the image or use Tab to focus it, then use the keyboard arrow keys to move the sample one pixel at a time. Turn off Auto tags to read one point at a time. Freeze the camera and zoom in for small details. Lighting, reflections and nearby colours can change the result. Always verify electrical connections independently of wire colour.
@@ -103,6 +111,7 @@ Use Enhance to tell colours apart and labels to identify them. You don’t need 
 <h3>1. Get started</h3>
 <p>Try the demo, tap <b>Start camera</b> for a live view or select <b>Open photo</b> to use a picture. Huepin processes images on your device without saving them.</p>
 <h3>2. Identify a colour</h3>
+<p>Read the family first, then the shade. For example, <b>Red — Burgundy</b> is a dark red. A <b>?</b> marks an uncertain reading. Tap the dot to see details below the image. On patterned fabric, check several spots between the threads.</p>
 <ul>
 <li>Tap a spot to see its estimated colour name and hex code. On a computer, use the arrow keys to fine-tune the selection.</li>
 <li><b>Pin centre</b> keeps the sample in the middle of the screen. Move the camera to check another object.</li>
@@ -286,40 +295,151 @@ g.shadowColor='#000a';g.shadowBlur=11;g.shadowOffsetY=9;g.lineWidth=thick;g.stro
 for(let k=0;k<16;k++){g.lineWidth=thick*(1-k/17);g.strokeStyle=col;g.stroke();g.strokeStyle='rgba(0,0,0,'+(.68*Math.pow(1-k/15,3))+')';g.stroke()}
 g.translate(0,-thick*.22);g.lineWidth=thick*.11;g.strokeStyle='#ffffff4d';g.stroke();g.translate(0,thick*.22)
 })}
-function nameOf([r,g,b]){
-let v=Math.max(r,g,b),m=Math.min(r,g,b),d=v-m,s=d/v,h=((v===r?(g-b)/d:v===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360
-if(v<32)return 'Black'
-if(d<14||s<.13)return v>225?'White':v<62?'Charcoal':'Grey'
-if(h>=12&&h<48&&v<164)return 'Brown'
-if(h<49&&s<.35&&v>175)return 'Beige'
-if(h<15||h>=347)return v<125?'Maroon':s<.5?'Pink':'Red'
-return h<42?'Orange':h<68?'Yellow':h<88?'Lime':h<162?'Green':h<191?(v<170?'Teal':'Cyan'):h<255?'Blue':h<290?'Purple':h<320?'Magenta':'Pink'
+// Display names are approximate. The reference palette is sRGB, not a textile standard.
+const paletteText={
+Red:'FF0000 Red|E34234 Vermilion|FF2400 Scarlet|DC143C Crimson|B22222 Firebrick|942B26 Brick|800000 Maroon|5D1419 Dark maroon|800020 Burgundy|991C40 Wine|70193D Deep wine|9B174F Dark raspberry|AD1740 Ruby|B74E53 Muted red|CC474B Rose red|C92127 Cherry|B04330 Rust red|4D101F Oxblood',
+Pink:'FFC0CB Pink|FFB6C1 Light pink|FFDBE9 Blush|F8A8B8 Baby pink|FF69B4 Hot pink|FF1493 Deep pink|DB427E Rose|DC86A2 Dusty pink|BA808A Dusty rose|E75480 Raspberry|FA8072 Salmon|F88379 Coral pink|F4C2C2 Pale rose|CE5998 Orchid pink',
+Orange:'FFA500 Orange|FF8000 Bright orange|FF5F15 Tangerine|FF7F50 Coral|F28500 Pumpkin|E97451 Sienna|CC5500 Burnt orange|FAAC6C Apricot|FFDAB9 Peach|ED9121 Carrot|D97941 Copper',
+Yellow:'FFFF00 Yellow|FFF44F Lemon|FFD700 Gold|FFBF00 Amber|E5B13B Golden yellow|C49A28 Mustard|B98C30 Ochre|FFFACD Pale yellow|F0E68C Khaki|FADA5E Maize|FFF380 Butter',
+Green:'008000 Green|00FF00 Bright green|228B22 Forest|006400 Dark green|164A33 Pine|2A5940 Evergreen|355E3B Hunter|50C878 Emerald|14945C Jade|2E8B57 Sea green|00A86B Spring green|98FF98 Mint|8FBC8F Sage|93C572 Pistachio|808000 Olive|556B2F Dark olive|69944B Moss|9ACD32 Yellow green|7FFF00 Chartreuse|BFFF00 Lime|4CBB17 Grass|90EE90 Light green|00FF7F Spring|A8B99A Grey green',
+Teal:'008080 Teal|006D6F Deep teal|004B49 Dark teal|20B2AA Sea teal|3CB9A0 Aqua green|40E0D0 Turquoise|7FFFD4 Aquamarine',
+Cyan:'00FFFF Cyan|AFEEEE Pale cyan|00CED1 Dark cyan|B2FFFF Ice|00BCD4 Aqua',
+Blue:'0000FF Blue|000080 Navy|00004D Dark navy|191970 Midnight|4169E1 Royal blue|0047AB Cobalt|1E90FF Azure|87CEEB Sky blue|ADD8E6 Light blue|B0C4DE Powder blue|4682B4 Steel blue|6495ED Cornflower|1560BD Denim|0077AA Ocean|003153 Prussian|6A5ACD Slate blue|CCCCFF Periwinkle|0F52BA Sapphire|345578 Muted blue',
+Purple:'800080 Purple|663399 Royal purple|8A2BE2 Violet|4B0082 Indigo|5C2165 Deep purple|472642 Aubergine|773A66 Plum|9932CC Orchid|AF70D9 Amethyst|C8A2C8 Lilac|E6E6FA Lavender|B784A7 Mauve|CBA6F7 Light purple|A020F0 Bright purple',
+Magenta:'FF00FF Magenta|DA70D6 Orchid|C71585 Violet red|CA2C92 Cerise|BA55D3 Medium orchid|E30B91 Fuchsia',
+Brown:'8B4513 Brown|5C3317 Dark brown|4B3026 Espresso|7B3F00 Chocolate|964B00 Cinnamon|A0522D Sienna|B7410E Rust|A65B40 Terracotta|A67856 Caramel|C19A6B Camel|D2B48C Tan|8B6F47 Walnut|785D55 Cocoa|635147 Umber|A87C67 Light brown|572F28 Mahogany|7E5547 Chestnut|966A3D Bronze|947D6B Taupe',
+Beige:'F5F5DC Beige|EDC9AF Pale sand|D9C8A9 Sand|C2B280 Khaki beige|E3D6CB Linen|C8B7A6 Stone|BBA99A Warm beige',
+White:'FFFFFF White|FFFFF0 Ivory|FFFDD0 Cream|FAF9F6 Off-white|F4F5F9 Cool white|FFF5EE Seashell',
+Grey:'808080 Grey|C0C0C0 Silver|D3D3D3 Light grey|E6E6E6 Pale grey|A9A9A9 Mid grey|696969 Dim grey|505050 Dark grey|36454F Slate|383838 Charcoal|708090 Blue grey|8B8580 Warm grey|A8ADA4 Green grey',
+Black:'000000 Black|191919 Soft black|262626 Near black|121727 Blue black'
 }
-function sample(x,y){
-let a=ctx.getImageData(Math.max(0,Math.min(c.width-3,Math.round(x)-1)),Math.max(0,Math.min(c.height-3,Math.round(y)-1)),3,3).data
-let rgb=[0,1,2].map(i=>Math.round((a[i]+a[i+4]+a[i+8]+a[i+12]+a[i+16]*4+a[i+20]+a[i+24]+a[i+28]+a[i+32])/12))
-return {x,y,n:nameOf(rgb),hex:'#'+rgb.map(n=>n.toString(16).padStart(2,'0')).join('').toUpperCase(),sat:Math.max(...rgb)-Math.min(...rgb)}}
+const linear=Array.from({length:256},(_,i)=>{const x=i/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4})
+function lab(rgb){
+ const [r,g,b]=rgb.map(v=>linear[v])
+ const f=x=>x>216/24389?Math.cbrt(x):x*841/108+4/29
+ const x=f((.4124564*r+.3575761*g+.1804375*b)/.95047)
+ const y=f(.2126729*r+.7151522*g+.072175*b)
+ const z=f((.0193339*r+.119192*g+.9503041*b)/1.08883)
+ return [116*y-16,500*(x-y),200*(y-z)]
+}
+// CIEDE2000, unit weighting factors, angles expressed in degrees.
+function de00([l,a,b],[L,A,B]){
+ const rad=Math.PI/180,cos=x=>Math.cos(x*rad),sin=x=>Math.sin(x*rad)
+ const weight=c=>Math.sqrt(c**7/(c**7+25**7))
+ const g=1+.5*(1-weight((Math.hypot(a,b)+Math.hypot(A,B))/2))
+ const c=Math.hypot(a*g,b),C=Math.hypot(A*g,B)
+ const hue=(y,x)=>(Math.atan2(y,x*g)/rad+360)%360
+ const h=hue(b,a),H=hue(B,A),diff=H-h,wrap=Math.abs(diff)>180+1e-10
+ const dh=c*C===0?0:wrap?diff-360*Math.sign(diff):diff
+ const avg=c*C===0?h+H:(h+H+(wrap?(h+H<360?360:-360):0))/2
+ const t=1-.17*cos(avg-30)+.24*cos(2*avg)+.32*cos(3*avg+6)-.20*cos(4*avg-63)
+ const m=(c+C)/2,q=((l+L)/2-50)**2
+ const dl=(L-l)/(1+.015*q/Math.sqrt(20+q)),dc=(C-c)/(1+.045*m)
+ const dH=2*Math.sqrt(c*C)*sin(dh/2)/(1+.015*m*t)
+ const rt=-2*weight(m)*sin(60*Math.exp(-(((avg-275)/25)**2)))
+ return Math.sqrt(dl*dl+dc*dc+dH*dH+rt*dc*dH)
+}
+const refs=Object.entries(paletteText).flatMap(([family,line])=>line.split('|').map(item=>{
+ const rgb=item.slice(0,6).match(/../g).map(x=>parseInt(x,16))
+ return {family,shade:item.slice(7),lab:lab(rgb)}
+}))
+const matchCache=new Map()
+function match(rgb){
+ const key=(rgb[0]<<16)|(rgb[1]<<8)|rgb[2]
+ if(matchCache.has(key))return matchCache.get(key)
+ const target=lab(rgb)
+ let best=Infinity,next=Infinity,first,second
+ for(const ref of refs){
+  const dist=de00(target,ref.lab)
+  if(dist<best){second=first;next=best;first=ref;best=dist}
+  else if(dist<next){second=ref;next=dist}
+ }
+ const label=ref=>ref.family===ref.shade?ref.family:ref.family+' — '+ref.shade
+ const result={n:first.family,shade:first.shade,name:label(first),alt:label(second),close:next-best<2.2&&best>1,far:best>12}
+ if(matchCache.size>=768)matchCache.clear()
+ matchCache.set(key,result)
+ return result
+}
+// Anchor on the tapped pixel. Use a larger patch only when its neighbours agree.
+// This preserves thin wires instead of averaging them with the background.
+function region(data,width,height,x,y){
+ const idx=(x,y)=>4*(y*width+x)
+ const i=idx(x,y),r=data[i],g=data[i+1],b=data[i+2]
+ const rs=[],gs=[],bs=[]
+ let near=0,same=0,total=0
+ for(let yy=Math.max(0,y-4);yy<=Math.min(height-1,y+4);yy++){
+  for(let xx=Math.max(0,x-4);xx<=Math.min(width-1,x+4);xx++){
+   const j=idx(xx,yy),dr=data[j]-r,dg=data[j+1]-g,db=data[j+2]-b
+   const inner=Math.abs(xx-x)<=1&&Math.abs(yy-y)<=1
+   if(inner)near++
+   total++
+   if(dr*dr+dg*dg+db*db>52*52)continue
+   if(inner)same++
+   rs.push(data[j]);gs.push(data[j+1]);bs.push(data[j+2])
+  }
+ }
+ const median=a=>a.sort((a,b)=>a-b)[a.length>>1]
+ const rgb=same/near<.45?[r,g,b]:[median(rs),median(gs),median(bs)]
+ return {rgb,mixed:same/near<.56||rs.length/total<.35}
+}
+function sample(x,y,frame){
+ const w=c.width,h=c.height
+ x=Math.min(w-1,Math.max(0,Math.round(x)));y=Math.min(h-1,Math.max(0,Math.round(y)))
+ const left=Math.max(0,x-4),top=Math.max(0,y-4),W=Math.min(w-left,9),H=Math.min(h-top,9)
+ const {rgb,mixed}=frame?region(frame.data,w,h,x,y):region(ctx.getImageData(left,top,W,H).data,W,H,x-left,y-top)
+ const m=match(rgb)
+ return {x,y,...m,mixed,rgb,uncertain:mixed||m.close||m.far,hex:'#'+rgb.map(n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()}
+}
 function tag(t){
-let {x,y,n,hex}=t,X=Math.max(62,Math.min(c.width-62,x)),Y=y<62?y+58:y-20
-return '<div class="tag" style="--line:'+(y>=62&&X===x?"block":"none")+';left:'+X+'px;top:'+Y+'px"><i style="background:'+hex+'"></i>'+n+'</div><div class="dot" style="left:'+x+'px;top:'+y+'px"></div>'}
+let {x,y,n,hex}=t,X=Math.max(62,Math.min(c.width-62,x)),Y=y<70?y+68:y-20
+return '<div class="tag" style="--line:'+(y>=70&&X===x?"block":"none")+';left:'+X+'px;top:'+Y+'px"><i style="background:'+hex+'"></i><span>'+n+(t.uncertain?' ?':'')+(n===t.shade?'':'<span class="tone">'+t.shade+'</span>')+'</span></div><div class="dot" style="left:'+x+'px;top:'+y+'px"></div>'}
 function analyse(frame){
-let w=c.width,h=c.height,t=sample(point[0]*w,point[1]*h),list=[t]
+let w=c.width,h=c.height,t=sample(point[0]*w,point[1]*h,frame),list=[t]
 if(multi){
 let data=frame.data,candidates=[]
-for(let y=68;y<h-20;y+=6)for(let x=62;x<w-60;x+=6){
+for(let y=72;y<h-20;y+=6)for(let x=62;x<w-60;x+=6){
 let j=4*(x+y*w),r=data[j],g=data[j+1],b=data[j+2],sat=Math.max(r,g,b)-Math.min(r,g,b)
 if(sat<32)continue
 let diff=0;for(let k of [-4,4,-4*w,4*w])diff+=Math.abs(data[j+k]-r)+Math.abs(data[j+k+1]-g)+Math.abs(data[j+k+2]-b)
-candidates.push({x,y,score:sat-.38*diff-55*Math.abs(x/w-[.24,.68,.43,.76,.3][Math.max(0,Math.min(4,Math.round((y/h-.18)/.165)))] )})
+const centrePenalty=source===demo?55*Math.abs(x/w-[.24,.68,.43,.76,.3][Math.max(0,Math.min(4,Math.round((y/h-.18)/.165)))]):0
+const vivid=sat/Math.max(r,g,b)
+candidates.push({x,y,r,g,b,score:.65*sat+65*vivid-.15*diff-centrePenalty})
 }
-list=[];let seen=new Set()
-for(let p of candidates.sort((a,b)=>b.score-a.score)){
-if(list.some(q=>Math.abs(p.x-q.x)<118&&Math.abs(p.y-q.y)<67))continue
-let q=sample(p.x,p.y);if(seen.has(q.n))continue
-seen.add(q.n);list.push(q);if(list.length===5)break}
+list=[]
+// Spread candidate points across the view before matching the strongest colours.
+const byArea=new Map()
+for(const p of candidates){
+ const cell=Math.floor(p.x/42)+100*Math.floor(p.y/42)
+ if(!byArea.has(cell)||byArea.get(cell).score<p.score)byArea.set(cell,p)
+}
+const chosen=[]
+for(const p of [...byArea.values()].sort((a,b)=>b.score-a.score)){
+ if(chosen.some(q=>Math.abs(q.r-p.r)+Math.abs(q.g-p.g)+Math.abs(q.b-p.b)<47))continue
+ chosen.push(p)
+ if(chosen.length>=42)break
+}
+const overlaps=q=>list.some(t=>Math.abs(t.x-q.x)<124&&Math.abs(t.y-q.y)<75)
+const extras=[]
+for(const p of chosen){
+ if(overlaps(p))continue
+ const q=sample(p.x,p.y,frame)
+ if(q.mixed||list.some(t=>de00(lab(q.rgb),lab(t.rgb))<11))continue
+ if(list.some(t=>t.n===q.n)){extras.push(q);continue}
+ list.push(q)
+ if(list.length===5)break
+}
+for(const q of extras){
+ if(list.length>=5)break
+ if(!overlaps(q)&&list.every(t=>t.shade!==q.shade&&de00(lab(q.rgb),lab(t.rgb))>=14))list.push(q)
+}
 if(!list.length)list=[t];else t=list.reduce((a,b)=>Math.hypot(a.x-w/2,a.y-h/2)<Math.hypot(b.x-w/2,b.y-h/2)?a:b)
 }
-$('#tags').innerHTML=list.map(tag).join('');if($('#colour').textContent!==t.n)$('#colour').textContent=t.n;$('#hex').textContent=t.hex;$('#chip').style.background=t.hex
+$('#tags').innerHTML=list.map(tag).join('');if($('#colour').textContent!==t.name)$('#colour').textContent=t.name;
+const note=$('#shadeNote')
+const msg=t.mixed?'Mixed area. Try another point away from edges or stitching.':t.far?'Approximate match. Check another spot in even light.':t.close?'Close match. Could also be '+t.alt+'.':''
+note.hidden=!msg
+if(note.textContent!==msg)note.textContent=msg
+$('#hex').textContent=t.hex;$('#chip').style.background=t.hex
 }
 function draw(){
 let w=c.width,h=c.height,W=source.videoWidth||source.width,H=source.videoHeight||source.height;if(!W||!H)return

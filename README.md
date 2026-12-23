@@ -10,6 +10,10 @@ Try the demo by tapping one of the wires. To use your own image, select **Start 
 
 ## 2. Identify a colour
 
+Read the **colour family** first, then the **shade**. For example, **Red — Burgundy** means Huepin estimates a dark red. The hex code describes the sampled pixels before enhancement.
+
+A **?** means the sample contains mixed colours, the closest reference is a poor fit, or two names are close. Tap the marked point for details below the image. With Auto tags on, the main readout describes the tag nearest the centre.
+
 - **Tap or click** a spot to see its estimated colour name and hex code. On a computer, use the arrow keys to move the sample one pixel at a time.
 - **Pin centre** keeps the sample in the middle of the screen. Move the camera to check different objects. The pin stays in place on the screen as the scene changes.
 - **Auto tags** shows up to five colour labels at once. Tap it to return to multiple labels after checking a single spot.
@@ -17,6 +21,8 @@ Try the demo by tapping one of the wires. To use your own image, select **Start 
 ## 3. Check small details
 
 For a thin wire, use even lighting and tap **Freeze** to pause the camera. Tap the middle of the insulation, then use the zoom button to cycle through **1×**, **2×** and **4×**. Check that the pin is still on the wire. Tap **Resume** to go live again.
+
+For patterned fabric, tap several spots between the threads. A gold stitch and the red fabric underneath can give different readings.
 
 ## 4. Enhance (optional)
 
@@ -40,6 +46,10 @@ Try this with a photo or frozen frame so you can compare the same scene. If the 
 
 A wire labelled **Red** may look purple with Enhance on. The label and hex code still come from the original image. The filter changes how colours appear on screen and cannot restore colour vision.
 
+## How colour matching works
+
+Huepin samples a patch up to 9 × 9 pixels, favouring pixels similar to the one at the centre. On very narrow details it can fall back to the centre pixel. It converts the sampled sRGB colour to CIELAB (D65) and uses CIEDE2000 to find the closest of 177 named reference colours. These names are estimates, and the labels refer to sampled points rather than entire objects.
+
 ## Privacy and preferences
 
 Huepin processes images on your device without uploading or saving them. Your browser remembers the selected colour pair, strength and whether Enhance is on. **Reset** clears these preferences. They don’t sync across devices and may be lost if you clear site data or use private browsing.
@@ -50,4 +60,4 @@ Huepin is experimental. Lighting, reflections and camera settings can affect col
 
 ---
 
-**Huepin v1.4** · Created by Nishant Kashyap with AI assistance. Check the app footer for the version you’re using. [Share feedback on GitHub](https://github.com/nishantkashyap23/Huepin/issues/new). Issues are public, so leave out personal information.
+**Huepin v1.5** · Created by Nishant Kashyap with AI assistance. Check the app footer for the version you’re using. [Share feedback on GitHub](https://github.com/nishantkashyap23/Huepin/issues/new). Issues are public, so leave out personal information.
