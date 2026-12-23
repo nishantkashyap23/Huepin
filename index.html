@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Huepin · Live colour finder</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#101214;color:#fafafa;font:16px system-ui;max-width:1000px;padding:0 20px 20px}header,section,footer,nav,.row,button{display:flex;align-items:center;gap:10px}header,footer,section{justify-content:space-between}header{height:78px}b{font-size:26px;letter-spacing:-1.2px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.logo{width:33px;height:33px;background:conic-gradient(#ff7852,#ffc74e,#c4fc68,#51dbc7,#6b91ff,#dc77ff,#ff7852);border-radius:50%;display:grid;place-items:center}.logo:after{content:'';width:15px;height:15px;border:4px solid #101214;background:white;border-radius:50%}button{background:#272b30;border:1px solid #383c42;color:white;justify-content:center;font:bold 15px system-ui;padding:12px 17px;border-radius:14px;cursor:pointer;min-height:46px}button:hover{filter:brightness(1.18)}button:focus-visible,canvas:focus-visible{outline:3px solid cyan}#camera{background:#c0f875;color:#101414;border:none}main{position:relative;border-radius:22px;overflow:hidden;background:#22262a;height:clamp(340px,55dvh,580px);isolation:isolate}canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}#badge,#zoom,.tag{position:absolute;background:#101215e8;border-radius:30px;display:flex;align-items:center;padding:8px 13px;font-size:13px;font-weight:650;gap:8px;pointer-events:none}#badge{top:16px;left:16px}#badge:before,.tag i{content:'';width:9px;height:9px;border-radius:100%;background:#ccc}#badge.live:before{background:#bcf980}#zoom{bottom:14px;right:14px;pointer-events:auto;min-height:42px;min-width:51px}.tag{transform:translate(-50%,-100%);background:white;color:#151619;font-size:14px;padding:7px 12px;box-shadow:0 2px 12px #0005}.tag i{width:14px;height:14px;outline:1px solid #0002}.tag:after{display:var(--line);content:'';position:absolute;top:100%;left:calc(50% - 1px);width:2px;height:20px;background:white}.dot{position:absolute;width:13px;height:13px;border:3px solid white;box-shadow:0 0 0 2px #0008;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}#tags{pointer-events:none}section{padding:19px 0}#chip{width:50px;height:50px;border-radius:15px;border:1px solid #ffffff30}strong{display:block;font-size:22px}small,footer,p{color:#b4b9c0;font-size:14px}small{font-family:monospace}nav button{flex:1}nav{margin-top:3px}footer{margin-top:20px;border-top:1px solid #303438;padding-top:15px;font-size:13px}#auto[aria-pressed=true]{color:#c0f875;border-color:#6a8848;background:#232f1c}#notice{color:#ffe69e}p{text-align:center;margin:14px 0 0}button:disabled{opacity:.5}#help{border-radius:50%;padding:0;width:44px;min-height:44px}dialog{max-width:min(90vw,440px);background:#23272b;color:white;border:none;border-radius:20px;line-height:1.55;padding:25px}dialog::backdrop{background:#000b}dialog button{margin-top:16px;background:#c0f875;color:black}h2{margin:0}
+@media(max-width:600px){body{padding:0 12px 16px}header{height:64px}main{height:clamp(305px,54dvh,600px)}nav{display:grid;grid-template-columns:1fr 1fr}#camera{grid-column:span 2}button{padding:10px;font-size:14px}section{padding:12px 0}footer{font-size:11px}p{font-size:13px}.tag{font-size:13px}#chip{width:42px;height:42px}strong{font-size:20px}}
+
+.credit{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin:10px 0;color:#d7dbdf}
+.credit a{color:#c0f875;text-underline-offset:4px;padding:12px 0}
+.credit a:focus-visible,summary:focus-visible{outline:3px solid cyan}
+details{color:#c3cad0;font-size:14px;line-height:1.55;padding-bottom:14px}
+summary{cursor:pointer;color:white;font-weight:600;padding:10px 0}
+@media(max-width:480px){.credit{font-size:13px;gap:0 10px}}
+
+#warning{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:8px 12px;background:#30291d;color:#ffe5a8;font-size:14px;line-height:1.4;border-radius:12px}
+#termsLink{font-size:14px;text-decoration:underline;background:transparent;border:0;color:inherit;padding:4px}
+#terms{width:min(92vw,600px);max-height:85dvh;padding:20px}
+#terms p{text-align:left;color:#eef0f1;font-size:15px}
+#terms h3{font-size:16px;margin:18px 0 0;color:#c0f875}
+#terms h3+p{margin-top:4px}
+#terms .row{flex-wrap:wrap}
+#cancel{background:#363a40;color:white}
+</style>
+<header><div class="row"><div class="logo"></div><b>Huepin</b></div><button id="help" aria-label="How to use Huepin">?</button></header>
+<aside id="warning"><span>Experimental · Created with AI. Use at your own risk. Never rely on Huepin for safety decisions.</span><button id="termsLink" aria-haspopup="dialog">Disclaimer</button></aside>
+<main><canvas aria-label="Colour viewer. Tap to sample or use arrow keys to move the sample point." tabindex="0"></canvas><div id="tags"></div><div id="badge">Demo</div><button id="zoom" aria-label="Change magnification">1×</button></main>
+<p id="hint">Tap anywhere to pin a colour or zoom in for finer detail.</p>
+<section><div class="row"><div id="chip"></div><div><strong id="colour" aria-live="polite" aria-atomic="true"></strong><small id="hex"></small></div><button id="auto" aria-pressed="true">Auto tags</button></section>
+<nav><button id="camera">Start camera</button><button id="photo">Open photo</button><button id="freeze">Freeze</button></nav>
+<input type="file" id="file" accept="image/*" hidden><div role="alert" id="notice"></div>
+<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span></footer>
+<div class="credit"><span>Huepin · Created by Nishant Kashyap</span><a id="feedback" href="mailto:?subject=Huepin%20feedback">Send feedback</a></div>
+<details><summary>Accessibility and colour accuracy</summary>
+Huepin helps people with colour vision differences identify colours using text labels. Tap a spot or focus the viewer and use the arrow keys. Turn off Auto tags to read one point at a time. Freeze the camera and zoom in for small details. Lighting, reflections and nearby colours can change the result. Always verify electrical connections independently of wire colour.
+</details>
+<dialog><h2>Using Huepin</h2>Start the camera or open a photo. Auto tags mark distinct colour samples. Tap to isolate one point and see its hex value. Tap Auto tags to return.<br><br>For thin wires, use even light, freeze the image and tap the middle of the insulation. Zoom centres on the selected point where possible. Live pins stay in place on screen as the camera moves.<br><br>Light and reflections affect readings. Verify connections independently of wire colour.<button>Got it</button></dialog>
+<dialog id="terms" aria-labelledby="termsTitle">
+<h2 id="termsTitle" tabindex="-1">Disclaimer and terms of use</h2>
+<p>Huepin is an experimental colour identification tool created by Nishant Kashyap with the assistance of artificial intelligence (AI). These terms apply to use of Huepin worldwide, subject to applicable law.</p>
+<h3>Use at your own risk</h3>
+<p>Huepin provides estimates for general information only. Colours may be misidentified even when labels appear consistent. Lighting, camera settings, reflections and software errors can affect results. You are responsible for independently verifying results before acting on them.</p>
+<p>Do not rely on Huepin to identify electrical connections, interpret traffic signals, identify medicines or make any decision where an error could cause injury, property damage or other harm. Huepin is not a medical device or a substitute for professional advice or appropriate testing equipment.</p>
+<h3>No warranties</h3>
+<p>Huepin is provided “as is” and “as available”. To the fullest extent permitted by applicable law, Nishant Kashyap disclaims all express, implied and statutory warranties, including warranties of accuracy, reliability, availability, merchantability and fitness for a particular purpose.</p>
+<h3>Limitation of liability</h3>
+<p>To the fullest extent permitted by applicable law, Nishant Kashyap shall not be liable for any direct, indirect, incidental, special or consequential loss or damage arising from your use of Huepin, inability to use it or reliance on its results. This includes damage to equipment, loss of data and loss of profits, whether the claim arises in contract, tort (including negligence) or otherwise, even if such loss was foreseeable.</p>
+<h3>Your legal rights</h3>
+<p>Nothing in these terms excludes or limits any right, remedy or liability that applicable law does not permit to be waived, excluded or limited. This includes mandatory consumer protections and, where applicable, liability for fraud or for death or personal injury caused by negligence. If any provision is unenforceable, the remaining provisions continue to apply to the extent permitted by law.</p>
+<div class="row"><button id="cancel">Close</button><button id="agree">I agree and continue</button></div>
+</dialog>
+<script>
+function feedbackURL(host,path){
+ const owner=host.match(/^([a-z0-9-]+)\.github\.io$/i)
+ if(!owner)return 'mailto:?subject=Huepin%20feedback'
+ const folder=path.split('/')[1]
+ const repo=folder && folder!=='index.html' ? folder : host
+ return 'https://github.com/'+owner[1]+'/'+encodeURIComponent(repo)+'/issues/new?title=Huepin%20feedback'
+}
+const feedback=document.querySelector('#feedback')
+feedback.href=feedbackURL(location.hostname,location.pathname)
+if(feedback.protocol==='https:'){
+ feedback.textContent='Feedback on GitHub ↗'
+ feedback.target='_blank'
+ feedback.rel='noopener noreferrer'
+ feedback.title='Open a public GitHub issue'
+}else feedback.textContent='Draft feedback by email'
+</script>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),video=document.createElement('video'),demo=document.createElement('canvas'),camera=$('#camera'),freeze=$('#freeze'),auto=$('#auto'),badge=$('#badge'),notice=$('#notice')
+const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
+const cam=icon('M3 6h5l2-3h4l2 3h5v14H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0'),pause=icon('M8 5v14M16 5v14')
+$('#photo').insertAdjacentHTML('afterbegin',icon('M3 3h18v18H3z M3 17l5-5 4 4 4-6 5 6 M8 8h.1'))
+auto.insertAdjacentHTML('afterbegin',icon('M3 3h9l10 10-9 9L3 12z M8 8h.1'))
+$('#help').onclick=()=>$('dialog').showModal();$('dialog button').onclick=()=>$('dialog').close()
+video.muted=true;video.playsInline=true
+let source=demo,stream=null,held=false,z=1,point=[.5,.5],focus=[.5,.5],multi=true,last=0,gen=0
+function drawDemo(){
+let w=demo.width=c.width,h=demo.height=c.height,g=demo.getContext('2d'),grad=g.createLinearGradient(0,0,w,h)
+grad.addColorStop(0,'#393f46');grad.addColorStop(1,'#171a1d');g.fillStyle=grad;g.fillRect(0,0,w,h)
+g.fillStyle='#ffffff18';for(let i=0;i<w;i+=21)for(let j=0;j<h;j+=21)g.fillRect(i,j,1.6,1.6)
+let thick=Math.min(34,w*.052,h*.067)
+;['#ed423c','#ffcf1a','#22ba74','#337bf2','#aa61ef'].forEach((col,i)=>{
+let y=h*(.18+i*.165)
+g.beginPath();g.moveTo(-60,y+h*.13);g.bezierCurveTo(w*.3,y-h*.35,w*.65,y+h*.35,w+60,y-h*.13)
+g.shadowColor='#000a';g.shadowBlur=11;g.shadowOffsetY=9;g.lineWidth=thick;g.strokeStyle='#111';g.stroke();g.shadowColor='transparent'
+for(let k=0;k<16;k++){g.lineWidth=thick*(1-k/17);g.strokeStyle=col;g.stroke();g.strokeStyle='rgba(0,0,0,'+(.68*Math.pow(1-k/15,3))+')';g.stroke()}
+g.translate(0,-thick*.22);g.lineWidth=thick*.11;g.strokeStyle='#ffffff4d';g.stroke();g.translate(0,thick*.22)
+})}
+function nameOf([r,g,b]){
+let v=Math.max(r,g,b),m=Math.min(r,g,b),d=v-m,s=d/v,h=((v===r?(g-b)/d:v===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360
+if(v<32)return 'Black'
+if(d<14||s<.13)return v>225?'White':v<62?'Charcoal':'Grey'
+if(h>=12&&h<48&&v<164)return 'Brown'
+if(h<49&&s<.35&&v>175)return 'Beige'
+if(h<15||h>=347)return v<125?'Maroon':s<.5?'Pink':'Red'
+return h<42?'Orange':h<68?'Yellow':h<88?'Lime':h<162?'Green':h<191?(v<170?'Teal':'Cyan'):h<255?'Blue':h<290?'Purple':h<320?'Magenta':'Pink'
+}
+function sample(x,y){
+let a=ctx.getImageData(Math.max(0,Math.min(c.width-3,Math.round(x)-1)),Math.max(0,Math.min(c.height-3,Math.round(y)-1)),3,3).data
+let rgb=[0,1,2].map(i=>Math.round((a[i]+a[i+4]+a[i+8]+a[i+12]+a[i+16]*4+a[i+20]+a[i+24]+a[i+28]+a[i+32])/12))
+return {x,y,n:nameOf(rgb),hex:'#'+rgb.map(n=>n.toString(16).padStart(2,'0')).join('').toUpperCase(),sat:Math.max(...rgb)-Math.min(...rgb)}}
+function tag(t){
+let {x,y,n,hex}=t,X=Math.max(62,Math.min(c.width-62,x)),Y=y<62?y+58:y-20
+return '<div class="tag" style="--line:'+(y>=62&&X===x?"block":"none")+';left:'+X+'px;top:'+Y+'px"><i style="background:'+hex+'"></i>'+n+'</div><div class="dot" style="left:'+x+'px;top:'+y+'px"></div>'}
+function analyse(){
+let w=c.width,h=c.height,t=sample(point[0]*w,point[1]*h),list=[t]
+if(multi){
+let data=ctx.getImageData(0,0,w,h).data,candidates=[]
+for(let y=68;y<h-20;y+=6)for(let x=62;x<w-60;x+=6){
+let j=4*(x+y*w),r=data[j],g=data[j+1],b=data[j+2],sat=Math.max(r,g,b)-Math.min(r,g,b)
+if(sat<32)continue
+let diff=0;for(let k of [-4,4,-4*w,4*w])diff+=Math.abs(data[j+k]-r)+Math.abs(data[j+k+1]-g)+Math.abs(data[j+k+2]-b)
+candidates.push({x,y,score:sat-.38*diff-55*Math.abs(x/w-[.24,.68,.43,.76,.3][Math.max(0,Math.min(4,Math.round((y/h-.18)/.165)))] )})
+}
+list=[];let seen=new Set()
+for(let p of candidates.sort((a,b)=>b.score-a.score)){
+if(list.some(q=>Math.abs(p.x-q.x)<118&&Math.abs(p.y-q.y)<67))continue
+let q=sample(p.x,p.y);if(seen.has(q.n))continue
+seen.add(q.n);list.push(q);if(list.length===5)break}
+if(!list.length)list=[t];else t=list.reduce((a,b)=>Math.hypot(a.x-w/2,a.y-h/2)<Math.hypot(b.x-w/2,b.y-h/2)?a:b)
+}
+$('#tags').innerHTML=list.map(tag).join('');if($('#colour').textContent!==t.n)$('#colour').textContent=t.n;$('#hex').textContent=t.hex;$('#chip').style.background=t.hex
+}
+function draw(){
+let w=c.width,h=c.height,W=source.videoWidth||source.width,H=source.videoHeight||source.height;if(!W||!H)return
+let scale=(source===demo?1:stream?Math.max(w/W,h/H):Math.min(w/W,h/H))*z
+let pos=(size,len,f)=>len<=size?(size-len)/2:Math.max(size-len,Math.min(0,size/2-f*len))
+ctx.fillStyle='#22262a';ctx.fillRect(0,0,w,h);ctx.drawImage(source,pos(w,W*scale,focus[0]),pos(h,H*scale,focus[1]),W*scale,H*scale);analyse()}
+function ui(){
+badge.textContent=held?'Frozen':source===video?'Live':source===demo?'Demo':'Photo';badge.className=source===video&&!held?'live':''
+camera.innerHTML=cam+(stream?'Stop camera':'Start camera')
+freeze.innerHTML=stream?(held?'▶ Resume':pause+'Freeze'):source===demo?icon('M12 3v18M3 12h18')+'Pin centre':'Show demo'
+auto.setAttribute('aria-pressed',multi);$('#zoom').textContent=z+'×';draw()}
+function reset(src){source=src;held=false;z=1;point=focus=[.5,.5];multi=true;ui()}
+function stop(){gen++;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;camera.disabled=false;reset(demo)}
+camera.onclick=async()=>{
+if(stream)return stop()
+let id=++gen;notice.textContent='';camera.disabled=true;camera.textContent='Opening camera…'
+try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}},audio:false})
+if(id!==gen)return s.getTracks().forEach(t=>t.stop())
+stream=s;video.srcObject=s;await video.play();if(id!==gen)return
+s.getVideoTracks()[0].onended=()=>{if(stream===s)stop()};reset(video)
+}catch(e){if(id===gen){stop();notice.textContent='Camera unavailable. Open this page directly in your browser and allow camera access, or open a photo.'}}
+finally{if(id===gen)camera.disabled=false}}
+$('#photo').onclick=()=>$('#file').click()
+$('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';let url=URL.createObjectURL(f),im=new Image();im.src=url
+try{await im.decode();stop();notice.textContent='';reset(im)}catch{notice.textContent='Could not read this image. Try a JPEG or PNG.'}finally{URL.revokeObjectURL(url)}}
+freeze.onclick=()=>{if(!stream){if(source===demo){point=[.5,.5];multi=false;ui()}else stop();return}
+if(!held){let frame=document.createElement('canvas');frame.width=video.videoWidth;frame.height=video.videoHeight;frame.getContext('2d').drawImage(video,0,0);source=frame;held=true}else{source=video;held=false}ui()}
+auto.onclick=()=>{multi=!multi;ui()}
+$('#zoom').onclick=()=>{if(z===1){focus=point;point=[.5,.5]}z=z===4?1:z*2;if(z===1)focus=point=[.5,.5];ui()}
+c.onclick=e=>{point=[e.offsetX/c.width,e.offsetY/c.height];multi=false;ui()}
+c.onkeydown=e=>{let dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(dir){e.preventDefault();multi=false;point=point.map((v,i)=>Math.max(0,Math.min(1,v+dir[i]/(i?c.height:c.width))));ui()}}
+new ResizeObserver(()=>{c.width=c.clientWidth;c.height=c.clientHeight;drawDemo();ui()}).observe($('main'))
+window.addEventListener('pagehide',stop)
+function live(now){if(source===video&&now-last>140){last=now;draw()}requestAnimationFrame(live)}requestAnimationFrame(live)
+
+const terms=$('#terms')
+let accepted=false,pending=null
+function review(action){
+ pending=action
+ $('#agree').style.display=action?'flex':'none'
+ $('#cancel').textContent=action?'Decline':'Close'
+ terms.showModal()
+ terms.scrollTop=0
+ $('#termsTitle').focus()
+}
+$('#termsLink').onclick=()=>review(null)
+$('#cancel').onclick=()=>terms.close()
+terms.addEventListener('close',()=>{if(!terms.open)pending=null})
+$('#agree').onclick=()=>{
+ const next=pending
+ accepted=true
+ terms.close()
+ next?.click()
+}
+for(const control of [camera,$('#photo')]){
+ control.addEventListener('click',event=>{
+ if(accepted)return
+ event.preventDefault()
+ event.stopImmediatePropagation()
+ review(control)
+ },true)
+}
+</script></html>
