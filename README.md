@@ -1,35 +1,51 @@
 # Huepin
 
-[Open Huepin](https://nishantkashyap23.github.io/Huepin/) in your browser. No installation or account is required.
+Huepin is a free, browser-based tool that helps people with colour vision differences identify colours in a live camera view or a photo. It started with a simple question. How do you tell similar-looking jumper wires apart?
 
-**You don’t need to know what a colour “should” look like. Use Enhance to tell colours apart and read the labels to identify them.**
+**[Open Huepin](https://nishantkashyap23.github.io/Huepin/)** · No installation or account required.
 
-Huepin is a free, experimental tool that estimates colour names from a live camera view or a photo. It grew out of a simple question about how to tell similar-looking jumper wires apart.
+## 1. Get started
 
-## Try Enhance without a camera
+Try the demo by tapping one of the wires. To use your own image, select **Start camera** or **Open photo**. Review the terms and allow camera access if prompted.
 
-1. Tap **Enhance** to turn on the filter and open the comparison and strength slider. If Enhance is already on, select the sliders icon. Look at the left and right patches in the **Original** row, then do the same in the **Enhanced** row.
-2. Ask yourself, **“In which row can I tell the two patches apart more easily?”** You don’t have to name either patch. The column headings tell you the original colours.
-3. Try **Red / green** and **Blue / yellow** if you’re unsure which to choose. Move **Strength** until the difference is clear. Changing either setting turns Enhance on. The bottom row always previews the filter.
-4. Select **Done** to hide the controls while keeping the filter active. Use the sliders icon to reopen them. Try a photo or freeze the camera view and tap **Enhance** to compare the same scene with the filter on and off. If the original is clearer, leave Enhance off.
+## 2. Identify a colour
 
-A wire labelled **Red** might look purple with Enhance on. Huepin changes its appearance to help it stand out. Colour names, swatches beside the labels and hex codes still come from the unfiltered image. The filter cannot tell you how another person experiences red or restore colour vision.
+- **Tap or click** a spot to see its estimated colour name and hex code. On a computer, use the arrow keys to move the sample one pixel at a time.
+- **Pin centre** keeps the sample in the middle of the screen. Move the camera to check different objects. The pin stays in place on the screen as the scene changes.
+- **Auto tags** shows up to five colour labels at once. Tap it to return to multiple labels after checking a single spot.
 
-## Identify a colour
+## 3. Check small details
 
-- Select **Start camera** or **Open photo**. Review the terms and allow camera access if prompted.
-- **Auto tags** labels up to five distinct colour samples. Tap a spot for one reading. On a computer, focus the image and use the arrow keys for fine adjustments.
-- **Pin centre** samples the middle of the view as you move the camera. A pin stays at a screen position and does not track an object.
-- **Freeze** pauses the image. For a small detail, tap it, use the zoom button and check the sample point again. Select **Resume** to continue.
+For a thin wire, use even lighting and tap **Freeze** to pause the camera. Tap the middle of the insulation, then use the zoom button to cycle through **1×**, **2×** and **4×**. Check that the pin is still on the wire. Tap **Resume** to go live again.
 
-## Preferences and privacy
+## 4. Enhance (optional)
 
-Huepin processes images on your device. The app does not upload or save camera frames or photos. It uses browser local storage for the selected pair, strength and on/off setting. The preferences apply to that browser and device. **Reset** clears them. Private browsing, blocked storage or clearing site data may prevent settings from carrying over.
+**You don’t need to know what a colour “should” look like. Use Enhance to tell colours apart and the labels to identify them.**
 
-## Limits and safety
+### Try it in Help
 
-Huepin was created by Nishant Kashyap with AI assistance. It uses rule-based colour estimates. Lighting, reflections and camera settings can affect results. Enhancement may make some colours harder to distinguish. The comparison is a personal preference exercise, not a vision test.
+Open **? → Enhance → Try Enhance here**. You can practise without opening the camera or changing your saved settings.
 
-Use at your own risk. Never rely on Huepin for electrical connections, medicines, traffic signals or other safety decisions. Read the **Disclaimer** in the app for the full terms.
+1. Compare the left and right patches in the **Original** row. Then compare the two patches in the **Enhanced** row.
+2. Move the **Strength** slider. Only the bottom row changes. Try both **Red / green** and **Blue / yellow**.
+3. Ask yourself, **“Which row makes the two patches easier to tell apart?”** You don’t have to name either patch.
 
-[Share feedback on GitHub](https://github.com/nishantkashyap23/Huepin/issues/new). Issues are public, so leave out personal information.
+### Apply it to your image
+
+Close Help and tap **Enhance**. If it’s already on, tap the **sliders icon**. Choose the pair and strength that helped you in the example, then tap **Done** to hide the controls.
+
+Try switching Enhance on and off with a photo or frozen frame. If the original is clearer, leave Enhance off.
+
+A wire labelled **Red** may look purple with Enhance on. The label and hex code still come from the original image. The filter changes how colours appear on screen and cannot restore colour vision.
+
+## Privacy and preferences
+
+Huepin processes images on your device without uploading or saving them. Your browser remembers the selected colour pair, strength and whether Enhance is on. **Reset** clears these preferences. They don’t sync across devices and may be lost if you clear site data or use private browsing.
+
+## Accuracy and safety
+
+Huepin is experimental. Lighting, reflections and camera settings can affect colour estimates. Use it at your own risk. Never rely on Huepin for electrical connections, medicines, traffic signals or other safety decisions. See **Disclaimer** in the app for the full terms.
+
+---
+
+Created by Nishant Kashyap with AI assistance. [Share feedback on GitHub](https://github.com/nishantkashyap23/Huepin/issues/new). Issues are public, so leave out personal information.
