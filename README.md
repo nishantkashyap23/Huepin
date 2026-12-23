@@ -16,7 +16,7 @@ A **?** means the sample contains mixed colours, the closest reference is a poor
 
 - **Tap or click** a spot to see its estimated colour name and hex code. On a computer, use the arrow keys to move the sample one pixel at a time.
 - **Pin centre** keeps the sample in the middle of the screen. Move the camera to check different objects. The pin stays in place on the screen as the scene changes.
-- **Auto tags** shows up to five colour labels at once. Tap it to return to multiple labels after checking a single spot.
+- **Auto tags** shows up to five colour labels at once. Live tags stay near matching colours as the camera moves slightly. New labels may take a moment to appear. Tags follow colour samples, so they can switch between similar objects. Use **Freeze** for a steady view. Tap **Auto tags** to return to multiple labels after checking a single spot.
 
 ## 3. Check small details
 
@@ -60,4 +60,4 @@ Huepin is experimental. Lighting, reflections and camera settings can affect col
 
 ---
 
-**Huepin v1.5** · Created by Nishant Kashyap with AI assistance. Check the app footer for the version you’re using. [Share feedback on GitHub](https://github.com/nishantkashyap23/Huepin/issues/new). Issues are public, so leave out personal information.
+**Huepin v1.6** · Created by Nishant Kashyap with AI assistance. Check the app footer for the version you’re using. [Share feedback on GitHub](https://github.com/nishantkashyap23/Huepin/issues/new). Issues are public, so leave out personal information.
