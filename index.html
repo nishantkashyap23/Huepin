@@ -81,6 +81,10 @@ footer{flex-wrap:wrap}
 #offline summary{padding:7px 0;color:#c0f875;font-weight:600}
 #offline p{text-align:left;margin:6px 0;color:#dae0e6}
 #offline a{color:#c0f875}
+#feedback{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:#202a1b;color:#c0f875;border:1px solid #789953;border-radius:14px;text-decoration:none;font-size:16px;font-weight:700;text-align:center;padding:4px 10px}
+#feedback:hover{text-decoration:underline}
+#feedback:focus-visible{outline:3px solid cyan;outline-offset:3px}
+#feedbackNote{text-align:center;font-size:14px;line-height:1.45;color:#c5cbd0;margin:7px 0 16px}
 </style>
 <header><div class="row"><div class="logo"></div><b>Huepin</b></div><div class="row tools"><button id="enhance" aria-expanded="false" aria-controls="controls" aria-pressed="false">Enhance</button><button id="help" aria-label="How to use Huepin">?</button></div></header>
 <aside id="warning"><span>Experimental · Created with AI. Use at your own risk. Never rely on Huepin for safety decisions.</span><button id="termsLink" aria-haspopup="dialog">Disclaimer</button></aside>
@@ -112,8 +116,10 @@ footer{flex-wrap:wrap}
 <p id="shadeNote" hidden></p>
 <nav class="demo" aria-label="Viewer controls"><button id="camera">Start camera</button><button id="photo">Open photo</button><button id="pin"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>Pin centre</button><button id="freeze" hidden>Freeze</button></nav>
 <input type="file" id="file" accept="image/*" hidden><div role="alert" id="notice"></div>
-<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span><span id="version">Huepin v1.7</span></footer>
-<div class="credit"><span>Huepin · Created by Nishant Kashyap</span><a id="feedback" href="mailto:?subject=Huepin%20feedback">Send feedback</a></div>
+<a id="feedback" href="https://forms.gle/s1CMjxF7GudwngRa9" target="_blank" rel="noopener noreferrer" aria-describedby="feedbackNote">Help improve Huepin · 2 min <span aria-hidden="true">↗</span></a>
+<p id="feedbackNote">Opens Google Forms in a new tab. Internet and Google sign-in required.</p>
+<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span><span id="version">Huepin v1.8</span></footer>
+<div class="credit"><span>Huepin · Created by Nishant Kashyap</span></div>
 <details><summary>Accessibility and colour accuracy</summary>
 Use Enhance to tell colours apart and labels to identify them. You don’t need to match a colour to a mental picture. A label such as Red is an estimate from the original image, even if the filter makes the object look different. Tap a spot to identify its colour. On a computer, click the image or use Tab to focus it, then use the keyboard arrow keys to move the sample one pixel at a time. Turn off Auto tags to read one point at a time. Freeze the camera and zoom in for small details. Lighting, reflections and nearby colours can change the result. Always verify electrical connections independently of wire colour.
 </details>
@@ -167,23 +173,6 @@ Use Enhance to tell colours apart and labels to identify them. You don’t need 
 <p>Nothing in these terms excludes or limits any right, remedy or liability that applicable law does not permit to be waived, excluded or limited. This includes mandatory consumer protections and, where applicable, liability for fraud or for death or personal injury caused by negligence. If any provision is unenforceable, the remaining provisions continue to apply to the extent permitted by law.</p>
 <div class="row"><button id="cancel">Close</button><button id="agree">I agree and continue</button></div>
 </dialog>
-<script>
-function feedbackURL(host,path){
- const owner=host.match(/^([a-z0-9-]+)\.github\.io$/i)
- if(!owner)return 'mailto:?subject=Huepin%20feedback'
- const folder=path.split('/')[1]
- const repo=folder && folder!=='index.html' ? folder : host
- return 'https://github.com/'+owner[1]+'/'+encodeURIComponent(repo)+'/issues/new?title=Huepin%20feedback'
-}
-const feedback=document.querySelector('#feedback')
-feedback.href=feedbackURL(location.hostname,location.pathname)
-if(feedback.protocol==='https:'){
- feedback.textContent='Feedback on GitHub ↗'
- feedback.target='_blank'
- feedback.rel='noopener noreferrer'
- feedback.title='Open a public GitHub issue'
-}else feedback.textContent='Draft feedback by email'
-</script>
 <script>
 const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),video=document.createElement('video'),demo=document.createElement('canvas'),camera=$('#camera'),freeze=$('#freeze'),auto=$('#auto'),badge=$('#badge'),notice=$('#notice')
 const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
@@ -610,7 +599,7 @@ async function setupOffline(){
   await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
   const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,fail)=>setTimeout(()=>fail(Error('Timeout')),15000))])
   if(reg.scope!==root)throw Error('Wrong scope')
-  const cache=await caches.open('huepin-shell-v1.7:'+root)
+  const cache=await caches.open('huepin-shell-v1.8:'+root)
   if(!await cache.match(new URL('index.html',root).href))throw Error('App not cached')
   status.textContent='Ready offline · Add Huepin to your home screen'
  }catch{

@@ -2,7 +2,7 @@
 
 Huepin is a free, browser-based tool that helps people with colour vision differences identify colours in a live camera view or a photo. It started with a simple question. How do you tell similar-looking jumper wires apart?
 
-**[Open Huepin](https://nishantkashyap23.github.io/Huepin/)** · No installation or account required.
+**[Open Huepin](https://nishantkashyap23.github.io/Huepin/)** · No installation or account required to use Huepin.
 
 ## 1. Get started
 
@@ -13,7 +13,7 @@ Try the demo by tapping one of the wires. To use your own image, select **Start 
 - **Android** — Open Huepin in Chrome and choose **⋮ → Add to Home screen**.
 - **iPhone** — In Safari, choose **Share → Add to Home Screen**, enable **Open as Web App** and tap **Add**.
 
-Open the shortcut once while online. When **Ready offline** appears, the browser has saved the app. You can then reopen Huepin and identify colours without internet access. Camera permission is still required for live use. Clearing site data or browser storage eviction can remove the offline copy. GitHub feedback requires internet access.
+Open the shortcut once while online. When **Ready offline** appears, the browser has saved the app. You can then reopen Huepin and identify colours without internet access. Camera permission is still required for live use. Clearing site data or browser storage eviction can remove the offline copy. The optional feedback form needs an internet connection.
 
 The offline menu also offers an HTML download. Some phones restrict local HTML files or camera access, so the home screen shortcut is preferable.
 
@@ -67,11 +67,16 @@ Huepin processes images on your device without uploading or saving them. Your br
 
 Huepin is experimental. Lighting, reflections and camera settings can affect colour estimates. Use it at your own risk. Never rely on Huepin for electrical connections, medicines, traffic signals or other safety decisions. See **Disclaimer** in the app for the full terms.
 
----
+## Help improve Huepin
 
-**Huepin v1.7** · Created by Nishant Kashyap with AI assistance. Check the app footer for the version you’re using. [Share feedback on GitHub](https://github.com/nishantkashyap23/Huepin/issues/new). Issues are public, so leave out personal information.
+[Share feedback in Google Forms](https://forms.gle/s1CMjxF7GudwngRa9) or tap **Help improve Huepin** below the viewer controls. It takes about two minutes. Google sign-in is required to limit responses to one per account. You can use Huepin without signing in.
 
+If a tag jumps or a colour seems wrong, tell us what happened and what the lighting was like. Please leave out personal or medical details. Huepin does not attach images or camera frames to the form.
 
 ## Hosting
 
 Publish `index.html` and `sw.js` together in the same folder over HTTPS. The service worker saves only the app page and checks for updates on online visits.
+
+---
+
+**Huepin v1.8** · Created by Nishant Kashyap with AI assistance. Check the app footer for your version.
