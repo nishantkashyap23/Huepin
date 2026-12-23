@@ -118,8 +118,8 @@ footer{flex-wrap:wrap}
 <input type="file" id="file" accept="image/*" hidden><div role="alert" id="notice"></div>
 <a id="feedback" href="https://forms.gle/s1CMjxF7GudwngRa9" target="_blank" rel="noopener noreferrer" aria-describedby="feedbackNote">Help improve Huepin · 2 min <span aria-hidden="true">↗</span></a>
 <p id="feedbackNote">Opens Google Forms in a new tab. Internet and Google sign-in required.</p>
-<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span><span id="version">Huepin v1.8</span></footer>
-<div class="credit"><span>Huepin · Created by Nishant Kashyap</span></div>
+<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span><span id="version">Huepin v1.9.1</span></footer>
+<div class="credit"><span>Created by Nishant Kashyap with ChatGPT.</span></div>
 <details><summary>Accessibility and colour accuracy</summary>
 Use Enhance to tell colours apart and labels to identify them. You don’t need to match a colour to a mental picture. A label such as Red is an estimate from the original image, even if the filter makes the object look different. Tap a spot to identify its colour. On a computer, click the image or use Tab to focus it, then use the keyboard arrow keys to move the sample one pixel at a time. Turn off Auto tags to read one point at a time. Freeze the camera and zoom in for small details. Lighting, reflections and nearby colours can change the result. Always verify electrical connections independently of wire colour.
 </details>
@@ -599,7 +599,7 @@ async function setupOffline(){
   await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
   const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,fail)=>setTimeout(()=>fail(Error('Timeout')),15000))])
   if(reg.scope!==root)throw Error('Wrong scope')
-  const cache=await caches.open('huepin-shell-v1.8:'+root)
+  const cache=await caches.open('huepin-shell-v1.9.1:'+root)
   if(!await cache.match(new URL('index.html',root).href))throw Error('App not cached')
   status.textContent='Ready offline · Add Huepin to your home screen'
  }catch{

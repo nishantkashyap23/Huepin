@@ -79,4 +79,4 @@ Publish `index.html` and `sw.js` together in the same folder over HTTPS. The ser
 
 ---
 
-**Huepin v1.8** · Created by Nishant Kashyap with AI assistance. Check the app footer for your version.
+**Huepin v1.9.1** · Created by Nishant Kashyap with ChatGPT. Check the app footer for your version.

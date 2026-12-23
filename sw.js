@@ -1,7 +1,7 @@
 // Keep only the self-contained app shell. Never cache user photos or camera frames.
 const root=self.registration.scope
 const home=new URL('index.html',root).href
-const cacheName='huepin-shell-v1.8:'+root
+const cacheName='huepin-shell-v1.9.1:'+root
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const response=await fetch(home,{cache:'reload'})
  if(!response.ok||!response.headers.get('content-type')?.includes('text/html'))throw Error('Missing app')
