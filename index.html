@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Huepin · Live colour finder</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#101214;color:#fafafa;font:16px system-ui;max-width:1000px;padding:0 20px 20px}header,section,footer,nav,.row,button{display:flex;align-items:center;gap:10px}header,footer,section{justify-content:space-between}header{height:78px}b{font-size:26px;letter-spacing:-1.2px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.logo{width:33px;height:33px;background:conic-gradient(#ff7852,#ffc74e,#c4fc68,#51dbc7,#6b91ff,#dc77ff,#ff7852);border-radius:50%;display:grid;place-items:center}.logo:after{content:'';width:15px;height:15px;border:4px solid #101214;background:white;border-radius:50%}button{background:#272b30;border:1px solid #383c42;color:white;justify-content:center;font:bold 15px system-ui;padding:12px 17px;border-radius:14px;cursor:pointer;min-height:46px}button:hover{filter:brightness(1.18)}button:focus-visible,canvas:focus-visible{outline:3px solid cyan}#camera{background:#c0f875;color:#101414;border:none}main{position:relative;border-radius:22px;overflow:hidden;background:#22262a;height:clamp(340px,55dvh,580px);isolation:isolate}canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}#badge,#zoom,.tag{position:absolute;background:#101215e8;border-radius:30px;display:flex;align-items:center;padding:8px 13px;font-size:13px;font-weight:650;gap:8px;pointer-events:none}#badge{top:16px;left:16px}#badge:before,.tag i{content:'';width:9px;height:9px;border-radius:100%;background:#ccc}#badge.live:before{background:#bcf980}#zoom{bottom:14px;right:14px;pointer-events:auto;min-height:42px;min-width:51px}.tag{transform:translate(-50%,-100%);background:white;color:#151619;font-size:14px;padding:7px 12px;box-shadow:0 2px 12px #0005}.tag i{width:14px;height:14px;outline:1px solid #0002}.tag:after{display:var(--line);content:'';position:absolute;top:100%;left:calc(50% - 1px);width:2px;height:20px;background:white}.dot{position:absolute;width:13px;height:13px;border:3px solid white;box-shadow:0 0 0 2px #0008;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}#tags{pointer-events:none}section{padding:19px 0}#chip{width:50px;height:50px;border-radius:15px;border:1px solid #ffffff30}strong{display:block;font-size:22px}small,footer,p{color:#b4b9c0;font-size:14px}small{font-family:monospace}nav button{flex:1}nav{margin-top:3px}footer{margin-top:20px;border-top:1px solid #303438;padding-top:15px;font-size:13px}#auto[aria-pressed=true]{color:#c0f875;border-color:#6a8848;background:#232f1c}#notice{color:#ffe69e}p{text-align:center;margin:14px 0 0}button:disabled{opacity:.5}#help{border-radius:50%;padding:0;width:44px;min-height:44px}dialog{max-width:min(90vw,440px);background:#23272b;color:white;border:none;border-radius:20px;line-height:1.55;padding:25px}dialog::backdrop{background:#000b}dialog button{margin-top:16px;background:#c0f875;color:black}h2{margin:0}
-@media(max-width:600px){body{padding:0 12px 16px}header{height:64px}main{height:clamp(305px,54dvh,600px)}nav{display:grid;grid-template-columns:1fr 1fr}#camera{grid-column:span 2}button{padding:10px;font-size:14px}section{padding:12px 0}footer{font-size:11px}p{font-size:13px}.tag{font-size:13px}#chip{width:42px;height:42px}strong{font-size:20px}}
+@media(max-width:600px){body{padding:0 12px 16px}header{height:64px}main{height:clamp(305px,54dvh,600px)}nav{display:grid;grid-template-columns:1fr 1fr}nav.demo #camera{grid-column:span 2}button{padding:10px;font-size:14px}section{padding:12px 0}footer{font-size:11px}p{font-size:13px}.tag{font-size:13px}#chip{width:42px;height:42px}strong{font-size:20px}}
 
 .credit{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin:10px 0;color:#d7dbdf}
 .credit a{color:#c0f875;text-underline-offset:4px;padding:12px 0}
@@ -18,20 +18,23 @@ summary{cursor:pointer;color:white;font-weight:600;padding:10px 0}
 #terms h3+p{margin-top:4px}
 #terms .row{flex-wrap:wrap}
 #cancel{background:#363a40;color:white}
+[hidden]{display:none!important}
+@media(max-width:760px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav.demo #camera{grid-column:span 2}nav button{padding:10px 4px;gap:6px;font-size:14px}}
+@media(max-width:350px){nav svg{display:none}}
 </style>
 <header><div class="row"><div class="logo"></div><b>Huepin</b></div><button id="help" aria-label="How to use Huepin">?</button></header>
 <aside id="warning"><span>Experimental · Created with AI. Use at your own risk. Never rely on Huepin for safety decisions.</span><button id="termsLink" aria-haspopup="dialog">Disclaimer</button></aside>
-<main><canvas aria-label="Colour viewer. Tap to sample or use arrow keys to move the sample point." tabindex="0"></canvas><div id="tags"></div><div id="badge">Demo</div><button id="zoom" aria-label="Change magnification">1×</button></main>
+<main><canvas aria-label="Colour viewer. Tap to sample. On a computer, use the keyboard arrow keys to move the sample point." tabindex="0"></canvas><div id="tags"></div><div id="badge">Demo</div><button id="zoom" aria-label="Change magnification">1×</button></main>
 <p id="hint">Tap anywhere to pin a colour or zoom in for finer detail.</p>
 <section><div class="row"><div id="chip"></div><div><strong id="colour" aria-live="polite" aria-atomic="true"></strong><small id="hex"></small></div><button id="auto" aria-pressed="true">Auto tags</button></section>
-<nav><button id="camera">Start camera</button><button id="photo">Open photo</button><button id="freeze">Freeze</button></nav>
+<nav class="demo" aria-label="Viewer controls"><button id="camera">Start camera</button><button id="photo">Open photo</button><button id="pin"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>Pin centre</button><button id="freeze" hidden>Freeze</button></nav>
 <input type="file" id="file" accept="image/*" hidden><div role="alert" id="notice"></div>
 <footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span></footer>
 <div class="credit"><span>Huepin · Created by Nishant Kashyap</span><a id="feedback" href="mailto:?subject=Huepin%20feedback">Send feedback</a></div>
 <details><summary>Accessibility and colour accuracy</summary>
-Huepin helps people with colour vision differences identify colours using text labels. Tap a spot or focus the viewer and use the arrow keys. Turn off Auto tags to read one point at a time. Freeze the camera and zoom in for small details. Lighting, reflections and nearby colours can change the result. Always verify electrical connections independently of wire colour.
+Huepin helps people with colour vision differences identify colours using text labels. Tap a spot to identify its colour. On a computer, click the image or use Tab to focus it, then use the keyboard arrow keys to move the sample one pixel at a time. Turn off Auto tags to read one point at a time. Freeze the camera and zoom in for small details. Lighting, reflections and nearby colours can change the result. Always verify electrical connections independently of wire colour.
 </details>
-<dialog><h2>Using Huepin</h2>Start the camera or open a photo. Auto tags mark distinct colour samples. Tap to isolate one point and see its hex value. Tap Auto tags to return.<br><br>For thin wires, use even light, freeze the image and tap the middle of the insulation. Zoom centres on the selected point where possible. Live pins stay in place on screen as the camera moves.<br><br>Light and reflections affect readings. Verify connections independently of wire colour.<button>Got it</button></dialog>
+<dialog><h2>Using Huepin</h2>Start the camera or open a photo. Auto tags mark distinct colour samples. Tap to isolate one point and see its hex value. Select Pin centre to sample the middle of the view. With the camera running, the colour updates as you move. Freeze pauses the image. Select Auto tags to see multiple colours again.<br><br>For thin wires, use even light, freeze the image and tap the middle of the insulation. Zoom centres on the selected point where possible. Live pins stay in place on screen as the camera moves.<br><br>Light and reflections affect readings. Verify connections independently of wire colour.<button>Got it</button></dialog>
 <dialog id="terms" aria-labelledby="termsTitle">
 <h2 id="termsTitle" tabindex="-1">Disclaimer and terms of use</h2>
 <p>Huepin is an experimental colour identification tool created by Nishant Kashyap with the assistance of artificial intelligence (AI). These terms apply to use of Huepin worldwide, subject to applicable law.</p>
@@ -127,7 +130,9 @@ ctx.fillStyle='#22262a';ctx.fillRect(0,0,w,h);ctx.drawImage(source,pos(w,W*scale
 function ui(){
 badge.textContent=held?'Frozen':source===video?'Live':source===demo?'Demo':'Photo';badge.className=source===video&&!held?'live':''
 camera.innerHTML=cam+(stream?'Stop camera':'Start camera')
-freeze.innerHTML=stream?(held?'▶ Resume':pause+'Freeze'):source===demo?icon('M12 3v18M3 12h18')+'Pin centre':'Show demo'
+freeze.hidden=source===demo
+$('nav').classList.toggle('demo',freeze.hidden)
+freeze.innerHTML=stream?(held?'▶ Resume':pause+'Freeze'):'Show demo'
 auto.setAttribute('aria-pressed',multi);$('#zoom').textContent=z+'×';draw()}
 function reset(src){source=src;held=false;z=1;point=focus=[.5,.5];multi=true;ui()}
 function stop(){gen++;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;camera.disabled=false;reset(demo)}
@@ -143,7 +148,8 @@ finally{if(id===gen)camera.disabled=false}}
 $('#photo').onclick=()=>$('#file').click()
 $('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';let url=URL.createObjectURL(f),im=new Image();im.src=url
 try{await im.decode();stop();notice.textContent='';reset(im)}catch{notice.textContent='Could not read this image. Try a JPEG or PNG.'}finally{URL.revokeObjectURL(url)}}
-freeze.onclick=()=>{if(!stream){if(source===demo){point=[.5,.5];multi=false;ui()}else stop();return}
+$('#pin').onclick=()=>{point=[.5,.5];multi=false;ui();c.focus({preventScroll:true})}
+freeze.onclick=()=>{if(!stream){stop();return}
 if(!held){let frame=document.createElement('canvas');frame.width=video.videoWidth;frame.height=video.videoHeight;frame.getContext('2d').drawImage(video,0,0);source=frame;held=true}else{source=video;held=false}ui()}
 auto.onclick=()=>{multi=!multi;ui()}
 $('#zoom').onclick=()=>{if(z===1){focus=point;point=[.5,.5]}z=z===4?1:z*2;if(z===1)focus=point=[.5,.5];ui()}
