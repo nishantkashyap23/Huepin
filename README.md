@@ -29,7 +29,7 @@ A **?** means the sample contains mixed colours, the closest reference is a poor
 
 ## 3. Check small details
 
-For a thin wire, use even lighting and tap **Freeze** to pause the camera. Tap the middle of the insulation, then use the zoom button to cycle through **1×**, **2×** and **4×**. Check that the pin is still on the wire. Tap **Resume** to go live again.
+For a thin wire, use even lighting and tap **Freeze** to hold one frame in memory and release the camera. Tap the middle of the insulation, then use the zoom button to cycle through **1×**, **2×** and **4×**. Check that the pin is still on the wire. Tap **Resume** to reopen the camera or **Clear frame** to return to the demo. Switching tabs or apps stops live capture. Start the camera again manually when you return.
 
 For patterned fabric, tap several spots between the threads. A gold stitch and the red fabric underneath can give different readings.
 
@@ -61,7 +61,11 @@ Huepin samples a patch up to 9 × 9 pixels, favouring pixels similar to the one 
 
 ## Privacy and preferences
 
-Huepin processes images on your device without uploading or saving them. Your browser remembers the selected colour pair, strength and whether Enhance is on. **Reset** clears these preferences. They don’t sync across devices and may be lost if you clear site data or use private browsing.
+Huepin analyses camera frames and photos in memory on your device. It does not upload or save them. Your browser may remember camera permission and stores Enhance preferences and an offline copy when available. Reset clears Enhance preferences. You can revoke camera access in site settings.
+
+GitHub Pages logs visitors’ IP addresses for security. Optional feedback opens Google Forms and requires Google sign-in. Check the form’s email collection notice before submitting. Huepin sends no images or colour readings to the form.
+
+Your browser remembers the selected colour pair, strength and whether Enhance is on. **Reset** clears these preferences. They don’t sync across devices and may be lost if you clear site data or use private browsing.
 
 ## Accuracy and safety
 
@@ -77,6 +81,19 @@ If a tag jumps or a colour seems wrong, tell us what happened and what the light
 
 Publish `index.html` and `sw.js` together in the same folder over HTTPS. The service worker saves only the app page and checks for updates on online visits.
 
+### Before releasing an update
+
+- Use two-factor authentication, restrict repository write access and check that Pages enforces HTTPS. Review changes before merging to the publishing branch.
+- Other sites on the same GitHub Pages hostname share browser storage and may share permissions. Use a dedicated hostname for isolation. Avoid publishing untrusted content on this hostname.
+- Review network access in both files. The page policy restricts scripts and connections on the page. It does not govern the separate service worker. Keep worker requests limited to this app.
+- Match the footer, README and worker cache versions. After changing inline JavaScript, run the following from the project folder and replace the script hash in the page policy with the output.
+
+```sh
+node -e "const s=require('fs').readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0].replaceAll('\\r\\n','\\n');console.log('sha256-'+require('crypto').createHash('sha256').update(s).digest('base64'))"
+```
+
+- Test the demo, Enhance, photos, camera, Freeze, Resume and backgrounding on desktop and phones. Check the console for policy violations and confirm that only opening feedback leads to Google. Test an upgrade and an offline reopen. Verify the form’s sign-in and email settings before inviting testers.
+
 ---
 
-**Huepin v1.9.1** · Created by Nishant Kashyap with ChatGPT. Check the app footer for your version.
+**Huepin v1.9.2** · Created by Nishant Kashyap with ChatGPT. Check the app footer for your version.

@@ -1,4 +1,7 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Huepin · Live colour finder</title>
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hVgaWsjeWlKPVVUuXGnhRHSkFBD/KeOavnIZT/iZ8Cc='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Huepin · Live colour finder</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#101214;color:#fafafa;font:16px system-ui;max-width:1000px;padding:0 20px 20px}header,section,footer,nav,.row,button{display:flex;align-items:center;gap:10px}header,footer,section{justify-content:space-between}header{height:78px}b{font-size:26px;letter-spacing:-1.2px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.logo{width:33px;height:33px;background:conic-gradient(#ff7852,#ffc74e,#c4fc68,#51dbc7,#6b91ff,#dc77ff,#ff7852);border-radius:50%;display:grid;place-items:center}.logo:after{content:'';width:15px;height:15px;border:4px solid #101214;background:white;border-radius:50%}button{background:#272b30;border:1px solid #383c42;color:white;justify-content:center;font:bold 15px system-ui;padding:12px 17px;border-radius:14px;cursor:pointer;min-height:46px}button:hover{filter:brightness(1.18)}button:focus-visible,canvas:focus-visible{outline:3px solid cyan}#camera{background:#c0f875;color:#101414;border:none}main{position:relative;border-radius:22px;overflow:hidden;background:#22262a;height:clamp(340px,55dvh,580px);isolation:isolate}canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}#badge,#zoom,.tag{position:absolute;background:#101215e8;border-radius:30px;display:flex;align-items:center;padding:8px 13px;font-size:13px;font-weight:650;gap:8px;pointer-events:none}#badge{top:16px;left:16px}#badge:before,.tag i{content:'';width:9px;height:9px;border-radius:100%;background:#ccc}#badge.live:before{background:#bcf980}#zoom{bottom:14px;right:14px;pointer-events:auto;min-height:42px;min-width:51px}.tag{transform:translate(-50%,-100%);background:white;color:#151619;font-size:14px;padding:7px 12px;box-shadow:0 2px 12px #0005}.tag i{width:14px;height:14px;outline:1px solid #0002}.tag:after{display:var(--line);content:'';position:absolute;top:100%;left:calc(50% - 1px);width:2px;height:20px;background:white}.dot{position:absolute;width:13px;height:13px;border:3px solid white;box-shadow:0 0 0 2px #0008;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}#tags{pointer-events:none}section{padding:19px 0}#chip{width:50px;height:50px;border-radius:15px;border:1px solid #ffffff30}strong{display:block;font-size:22px}small,footer,p{color:#b4b9c0;font-size:14px}small{font-family:monospace}nav button{flex:1}nav{margin-top:3px}footer{margin-top:20px;border-top:1px solid #303438;padding-top:15px;font-size:13px}#auto[aria-pressed=true]{color:#c0f875;border-color:#6a8848;background:#232f1c}#notice{color:#ffe69e}p{text-align:center;margin:14px 0 0}button:disabled{opacity:.5}#help{border-radius:50%;padding:0;width:44px;min-height:44px}dialog{max-width:min(90vw,440px);background:#23272b;color:white;border:none;border-radius:20px;line-height:1.55;padding:25px}dialog::backdrop{background:#000b}dialog button{margin-top:16px;background:#c0f875;color:black}h2{margin:0}
 @media(max-width:600px){body{padding:0 12px 16px}header{height:64px}main{height:clamp(305px,54dvh,600px)}nav{display:grid;grid-template-columns:1fr 1fr}nav.demo #camera{grid-column:span 2}button{padding:10px;font-size:14px}section{padding:12px 0}footer{font-size:11px}p{font-size:13px}.tag{font-size:13px}#chip{width:42px;height:42px}strong{font-size:20px}}
@@ -81,9 +84,10 @@ footer{flex-wrap:wrap}
 #offline summary{padding:7px 0;color:#c0f875;font-weight:600}
 #offline p{text-align:left;margin:6px 0;color:#dae0e6}
 #offline a{color:#c0f875}
-#feedback{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:#202a1b;color:#c0f875;border:1px solid #789953;border-radius:14px;text-decoration:none;font-size:16px;font-weight:700;text-align:center;padding:4px 10px}
+#feedback{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:#202a1b;color:#c0f875;border:1px solid #789953;border-radius:14px;text-decoration:none;font-size:16px;font-weight:700;text-align:center;padding:4px 10px}
 #feedback:hover{text-decoration:underline}
 #feedback:focus-visible{outline:3px solid cyan;outline-offset:3px}
+#notice:not(:empty){margin-top:12px}
 #feedbackNote{text-align:center;font-size:14px;line-height:1.45;color:#c5cbd0;margin:7px 0 16px}
 </style>
 <header><div class="row"><div class="logo"></div><b>Huepin</b></div><div class="row tools"><button id="enhance" aria-expanded="false" aria-controls="controls" aria-pressed="false">Enhance</button><button id="help" aria-label="How to use Huepin">?</button></div></header>
@@ -118,7 +122,7 @@ footer{flex-wrap:wrap}
 <input type="file" id="file" accept="image/*" hidden><div role="alert" id="notice"></div>
 <a id="feedback" href="https://forms.gle/s1CMjxF7GudwngRa9" target="_blank" rel="noopener noreferrer" aria-describedby="feedbackNote">Help improve Huepin · 2 min <span aria-hidden="true">↗</span></a>
 <p id="feedbackNote">Opens Google Forms in a new tab. Internet and Google sign-in required.</p>
-<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span><span id="version">Huepin v1.9.1</span></footer>
+<footer><span class="row"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Processed on device</span><span>Colours are estimates</span><span id="version">Huepin v1.9.2</span></footer>
 <div class="credit"><span>Created by Nishant Kashyap with ChatGPT.</span></div>
 <details><summary>Accessibility and colour accuracy</summary>
 Use Enhance to tell colours apart and labels to identify them. You don’t need to match a colour to a mental picture. A label such as Red is an estimate from the original image, even if the filter makes the object look different. Tap a spot to identify its colour. On a computer, click the image or use Tab to focus it, then use the keyboard arrow keys to move the sample one pixel at a time. Turn off Auto tags to read one point at a time. Freeze the camera and zoom in for small details. Lighting, reflections and nearby colours can change the result. Always verify electrical connections independently of wire colour.
@@ -135,7 +139,7 @@ Use Enhance to tell colours apart and labels to identify them. You don’t need 
 <li><b>Auto tags</b> shows several colours at once. Live labels stay near matching colours. Tap <b>Freeze</b> to hold the view still.</li>
 </ul>
 <h3>3. Check small details</h3>
-<p>Tap <b>Freeze</b> to pause the camera. Tap the detail, then use <b>1×</b> to cycle through zoom levels. Tap <b>Resume</b> to go live again.</p>
+<p>Tap <b>Freeze</b> to keep one frame and switch off the camera. Tap the detail, then use <b>1×</b> to cycle through zoom levels. Tap <b>Resume</b> to go live again. Hiding Huepin stops live capture. Tap Start camera when you return.</p>
 <p>For thin wires, use even light and tap the middle of the insulation. Reflections can affect readings. Never rely on colour alone to verify a connection.</p>
 <h3>4. Enhance (optional)</h3>
 <p>You don’t need to know what a colour “should” look like. Use the filter to tell colours apart and the labels to identify them.</p>
@@ -165,6 +169,9 @@ Use Enhance to tell colours apart and labels to identify them. You don’t need 
 <h3>Use at your own risk</h3>
 <p>Huepin provides estimates for general information only. Colours may be misidentified even when labels appear consistent. Lighting, camera settings, reflections and software errors can affect results. You are responsible for independently verifying results before acting on them.</p>
 <p>Do not rely on Huepin to identify electrical connections, interpret traffic signals, identify medicines or make any decision where an error could cause injury, property damage or other harm. Huepin is not a medical device or a substitute for professional advice or appropriate testing equipment.</p>
+<h3>Privacy</h3>
+<p>Huepin analyses camera frames and photos in memory on your device. It does not upload or save them. Your browser may remember camera permission and stores Enhance preferences and an offline copy when available. Reset clears Enhance preferences. You can revoke camera access in site settings.</p>
+<p>GitHub Pages logs visitors’ IP addresses for security. Optional feedback opens Google Forms and requires Google sign-in. Check the form’s email collection notice before submitting. Huepin sends no images or colour readings to the form.</p>
 <h3>No warranties</h3>
 <p>Huepin is provided “as is” and “as available”. To the fullest extent permitted by applicable law, Nishant Kashyap disclaims all express, implied and statutory warranties, including warranties of accuracy, reliability, availability, merchantability and fitness for a particular purpose.</p>
 <h3>Limitation of liability</h3>
@@ -175,10 +182,15 @@ Use Enhance to tell colours apart and labels to identify them. You don’t need 
 </dialog>
 <script>
 const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),video=document.createElement('video'),demo=document.createElement('canvas'),camera=$('#camera'),freeze=$('#freeze'),auto=$('#auto'),badge=$('#badge'),notice=$('#notice')
-const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
+function icon(d){
+ const ns='http://www.w3.org/2000/svg'
+ const svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path')
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true')
+ path.setAttribute('d',d);svg.append(path);return svg
+}
 const cam=icon('M3 6h5l2-3h4l2 3h5v14H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0'),pause=icon('M8 5v14M16 5v14')
-$('#photo').insertAdjacentHTML('afterbegin',icon('M3 3h18v18H3z M3 17l5-5 4 4 4-6 5 6 M8 8h.1'))
-auto.insertAdjacentHTML('afterbegin',icon('M3 3h9l10 10-9 9L3 12z M8 8h.1'))
+$('#photo').prepend(icon('M3 3h18v18H3z M3 17l5-5 4 4 4-6 5 6 M8 8h.1'))
+auto.prepend(icon('M3 3h9l10 10-9 9L3 12z M8 8h.1'))
 $('#help').onclick=()=>$('dialog').showModal();$('dialog button').onclick=()=>$('dialog').close()
 video.muted=true;video.playsInline=true
 let source=demo,stream=null,held=false,z=1,point=[.5,.5],focus=[.5,.5],multi=true,last=0,gen=0
@@ -186,7 +198,9 @@ let source=demo,stream=null,held=false,z=1,point=[.5,.5],focus=[.5,.5],multi=tru
 const viewKey='huepin.display.v1', defaults={enabled:false,pair:'rg',strength:60}
 let view={...defaults},storageFailed=false
 try{
- const saved=JSON.parse(localStorage.getItem(viewKey))
+ const raw=localStorage.getItem(viewKey)
+ let saved=null
+ try{saved=JSON.parse(raw)}catch{localStorage.removeItem(viewKey)}
  if(saved && typeof saved.enabled==='boolean' && ['rg','by'].includes(saved.pair)
     && Number.isInteger(saved.strength) && saved.strength>=5 && saved.strength<=100 && saved.strength%5===0)
   view={enabled:saved.enabled,pair:saved.pair,strength:saved.strength}
@@ -388,11 +402,24 @@ function sample(x,y,frame){
  const left=Math.max(0,x-4),top=Math.max(0,y-4),W=Math.min(w-left,9),H=Math.min(h-top,9)
  const {rgb,mixed}=frame?region(frame.data,w,h,x,y):region(ctx.getImageData(left,top,W,H).data,W,H,x-left,y-top)
  const m=match(rgb)
- return {x,y,...m,mixed,rgb,uncertain:mixed||m.close||m.far,hex:'#'+rgb.map(n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()}
+ return {x,y,...m,mixed,rgb,sat:Math.max(...rgb)-Math.min(...rgb),uncertain:mixed||m.close||m.far,hex:'#'+rgb.map(n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()}
 }
 function tag(t){
-let {x,y,n,hex}=t,X=Math.max(62,Math.min(c.width-62,x)),Y=y<70?y+68:y-20
-return '<div class="tag" style="--line:'+(y>=70&&X===x?"block":"none")+';left:'+X+'px;top:'+Y+'px"><i style="background:'+hex+'"></i><span>'+n+(t.uncertain?' ?':'')+(n===t.shade?'':'<span class="tone">'+t.shade+'</span>')+'</span></div><div class="dot" style="left:'+x+'px;top:'+y+'px"></div>'}
+ const {x,y,n,hex}=t,X=Math.max(62,Math.min(c.width-62,x)),Y=y<70?y+68:y-20
+ const el=document.createElement('div'),dot=document.createElement('div')
+ el.className='tag';dot.className='dot'
+ el.style.setProperty('--line',y>=70&&X===x?'block':'none')
+ el.style.left=X+'px';el.style.top=Y+'px'
+ dot.style.left=x+'px';dot.style.top=y+'px'
+ const swatch=document.createElement('i'),label=document.createElement('span')
+ swatch.style.background=hex;label.textContent=n+(t.uncertain?' ?':'')
+ if(n!==t.shade){
+  const tone=document.createElement('span');tone.className='tone'
+  tone.textContent=t.shade;label.append(tone)
+ }
+ el.append(swatch,label)
+ return [el,dot]
+}
 // Keep a point only while the current camera frame still supports its colour.
 // Never interpolate a dot across unrelated pixels or leave a stale label behind.
 let renderedTags='', anchors=[], pendingTags=[], nextScan=0, layout='', pinpoint=null
@@ -505,8 +532,8 @@ if(tracking&&(!multi||anchors.length===0)){
  pinpoint=t
  list=[t]
 }else pinpoint=null
-const markup=list.map(tag).join('')
-if(renderedTags!==markup){$('#tags').innerHTML=markup;renderedTags=markup}
+const tagKey=JSON.stringify([w,...list.map(t=>[t.x,t.y,t.n,t.hex,t.uncertain,t.shade])])
+if(renderedTags!==tagKey){$('#tags').replaceChildren(...list.flatMap(tag));renderedTags=tagKey}
 if($('#colour').textContent!==t.name)$('#colour').textContent=t.name;
 const note=$('#shadeNote')
 const msg=t.mixed?'Mixed area. Try another point away from edges or stitching.':t.far?'Approximate match. Check another spot in even light.':t.close?'Close match. Could also be '+t.alt+'.':''
@@ -516,7 +543,7 @@ $('#hex').textContent=t.hex;$('#chip').style.background=t.hex
 }
 function draw(){
 let w=c.width,h=c.height,W=source.videoWidth||source.width,H=source.videoHeight||source.height;if(!W||!H)return
-let scale=(source===demo?1:stream?Math.max(w/W,h/H):Math.min(w/W,h/H))*z
+let scale=(source===demo?1:(held||source===video)?Math.max(w/W,h/H):Math.min(w/W,h/H))*z
 let pos=(size,len,f)=>len<=size?(size-len)/2:Math.max(size-len,Math.min(0,size/2-f*len))
 ctx.fillStyle='#22262a';ctx.fillRect(0,0,w,h);ctx.drawImage(source,pos(w,W*scale,focus[0]),pos(h,H*scale,focus[1]),W*scale,H*scale)
 const frame=(multi||view.enabled)?ctx.getImageData(0,0,w,h):null
@@ -528,33 +555,66 @@ if(view.enabled){
 }
 function ui(){
 badge.textContent=held?'Frozen':source===video?'Live':source===demo?'Demo':'Photo';badge.className=source===video&&!held?'live':''
-camera.innerHTML=cam+(stream?'Stop camera':'Start camera')
+camera.replaceChildren(cam,held?'Clear frame':source===video?'Stop camera':'Start camera')
 freeze.hidden=source===demo
 $('nav').classList.toggle('demo',freeze.hidden)
-freeze.innerHTML=stream?(held?'▶ Resume':pause+'Freeze'):'Show demo'
+if(held)freeze.textContent='▶ Resume';else if(source===video)freeze.replaceChildren(pause,'Freeze');else freeze.textContent='Show demo'
 auto.setAttribute('aria-pressed',multi);$('#zoom').textContent=z+'×';draw()}
 function reset(src){clearAnchors();source=src;held=false;z=1;point=focus=[.5,.5];multi=true;ui()}
-function stop(){gen++;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;camera.disabled=false;reset(demo)}
-camera.onclick=async()=>{
-if(stream)return stop()
-let id=++gen;notice.textContent='';camera.disabled=true;camera.textContent='Opening camera…'
-try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}},audio:false})
-if(id!==gen)return s.getTracks().forEach(t=>t.stop())
-stream=s;video.srcObject=s;await video.play();if(id!==gen)return
-s.getVideoTracks()[0].onended=()=>{if(stream===s)stop()};reset(video)
-}catch(e){if(id===gen){stop();notice.textContent='Camera unavailable. Open this page directly in your browser and allow camera access, or open a photo.'}}
-finally{if(id===gen)camera.disabled=false}}
+function release(){
+ gen++
+ const old=stream;stream=null
+ old?.getTracks().forEach(t=>t.stop())
+ video.srcObject=null;camera.disabled=false;freeze.disabled=false
+}
+function stop(){release();reset(demo)}
+async function startCamera(resuming=false){
+ if(document.hidden||camera.disabled)return
+ const id=++gen
+ notice.textContent='';camera.disabled=freeze.disabled=true
+ camera.textContent='Opening camera…'
+ try{
+  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}},audio:false})
+  if(id!==gen||document.hidden){
+   s.getTracks().forEach(t=>t.stop())
+   if(id===gen)stop()
+   return
+  }
+  stream=s;video.srcObject=s
+  s.getVideoTracks()[0].onended=()=>{if(stream===s)stop()}
+  await video.play()
+  if(id!==gen)return
+  if(document.hidden)return stop()
+  if(resuming){source=video;held=false;clearAnchors();ui()}else reset(video)
+ }catch{
+  if(id===gen){
+   release();ui()
+   notice.textContent='Camera unavailable. Open this page directly in your browser and allow camera access, or open a photo.'
+  }
+ }finally{if(id===gen)camera.disabled=freeze.disabled=false}
+}
+camera.onclick=()=>stream||held?stop():startCamera()
 $('#photo').onclick=()=>$('#file').click()
 $('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';let url=URL.createObjectURL(f),im=new Image();im.src=url
 try{await im.decode();stop();notice.textContent='';reset(im)}catch{notice.textContent='Could not read this image. Try a JPEG or PNG.'}finally{URL.revokeObjectURL(url)}}
 $('#pin').onclick=()=>{point=[.5,.5];multi=false;ui();c.focus({preventScroll:true})}
-freeze.onclick=()=>{if(!stream){stop();return}
-if(!held){let frame=document.createElement('canvas');frame.width=video.videoWidth;frame.height=video.videoHeight;frame.getContext('2d').drawImage(video,0,0);source=frame;held=true}else{source=video;held=false}ui()}
+freeze.onclick=()=>{
+ if(held)return startCamera(true)
+ if(!stream)return stop()
+ if(!video.videoWidth||!video.videoHeight)return
+ const frame=document.createElement('canvas')
+ frame.width=video.videoWidth;frame.height=video.videoHeight
+ frame.getContext('2d').drawImage(video,0,0)
+ source=frame;held=true;release();ui()
+}
 auto.onclick=()=>{multi=!multi;ui()}
 $('#zoom').onclick=()=>{if(z===1){focus=point;point=[.5,.5]}z=z===4?1:z*2;if(z===1)focus=point=[.5,.5];ui()}
 c.onclick=e=>{point=[e.offsetX/c.width,e.offsetY/c.height];multi=false;ui()}
 c.onkeydown=e=>{let dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(dir){e.preventDefault();multi=false;point=point.map((v,i)=>Math.max(0,Math.min(1,v+dir[i]/(i?c.height:c.width))));ui()}}
 new ResizeObserver(()=>{c.width=c.clientWidth;c.height=c.clientHeight;drawDemo();ui()}).observe($('main'))
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&(stream||camera.disabled))stop()
+})
 window.addEventListener('pagehide',stop)
 function live(now){if(source===video&&now-last>140){last=now;draw()}requestAnimationFrame(live)}requestAnimationFrame(live)
 
@@ -599,8 +659,9 @@ async function setupOffline(){
   await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
   const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,fail)=>setTimeout(()=>fail(Error('Timeout')),15000))])
   if(reg.scope!==root)throw Error('Wrong scope')
-  const cache=await caches.open('huepin-shell-v1.9.1:'+root)
-  if(!await cache.match(new URL('index.html',root).href))throw Error('App not cached')
+  const home=new URL('index.html',root).href
+  const cached=await caches.match(home)
+  if(!cached)throw Error('App not cached')
   status.textContent='Ready offline · Add Huepin to your home screen'
  }catch{
   status.textContent='Offline setup unavailable · Download options'
